@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { runProcess, Semaphore } from "./process.ts";
 
-const node = process.execPath;
+const bun = process.execPath;
 const opts = { cwd: import.meta.dirname, timeoutMs: 10_000 };
 
 test("runProcess captures output and the exit code", async () => {
-  const r = await runProcess(node, ["-e", "console.log('hi'); console.error('oops'); process.exit(3)"], opts);
+  const r = await runProcess(bun, ["-e", "console.log('hi'); console.error('oops'); process.exit(3)"], opts);
   assert.equal(r.stdout, "hi\n");
   assert.equal(r.stderr, "oops\n");
   assert.equal(r.code, 3);
@@ -22,7 +22,7 @@ test("runProcess keeps marker lines that come after the output cap", async () =>
     console.log("@@DOJO\\tDONE");
   `;
   // About 13 KB of output: over the 4 KB cap, under the 16 KB point where the program is killed.
-  const r = await runProcess(node, ["-e", script], { ...opts, maxBytes: 4096, keepMarker: "@@DOJO\t" });
+  const r = await runProcess(bun, ["-e", script], { ...opts, maxBytes: 4096, keepMarker: "@@DOJO\t" });
   assert.equal(r.truncated, true);
   assert.ok(r.stdout.startsWith("@@DOJO\tSTART\tfirst\n"));
   assert.ok(r.stdout.endsWith("@@DOJO\tPASS\tfirst\n@@DOJO\tDONE\n"), r.stdout.slice(-200));
@@ -31,14 +31,14 @@ test("runProcess keeps marker lines that come after the output cap", async () =>
 });
 
 test("runProcess kills a program that floods stdout", async () => {
-  const r = await runProcess(node, ["-e", "for (;;) process.stdout.write('y'.repeat(4096))"], { ...opts, maxBytes: 4096 });
+  const r = await runProcess(bun, ["-e", "for (;;) process.stdout.write('y'.repeat(4096))"], { ...opts, maxBytes: 4096 });
   assert.equal(r.truncated, true);
   assert.equal(r.timedOut, false);
   assert.equal(r.signal, "SIGKILL");
 });
 
 test("runProcess times out", async () => {
-  const r = await runProcess(node, ["-e", "setTimeout(() => {}, 60_000)"], { ...opts, timeoutMs: 200 });
+  const r = await runProcess(bun, ["-e", "setTimeout(() => {}, 60_000)"], { ...opts, timeoutMs: 200 });
   assert.equal(r.timedOut, true);
   assert.ok(r.ms < 5_000);
 });
@@ -51,7 +51,7 @@ test("runProcess kills background processes the command started", async () => {
     console.log(g.pid);
     process.exit(0);
   `;
-  const r = await runProcess(node, ["-e", script], opts);
+  const r = await runProcess(bun, ["-e", script], opts);
   assert.equal(r.code, 0);
   assert.ok(r.ms < 5_000, `took ${r.ms}ms: waited for the background process`);
   const pid = Number(r.stdout.trim());

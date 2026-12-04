@@ -1,7 +1,7 @@
 // Checks every exercise in every installed language:
 //   - the reference solution compiles and passes every test
 //   - the starter compiles, runs, and passes no test (it is not a solution)
-// Usage: npm run selftest [-- --lang rust] [-- --exercise 01-brackets]
+// Usage: bun run selftest [--lang rust] [--exercise 01-brackets]
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { EXERCISES_DIR, getExercise, getSolution, listExercises } from "../server/exercises.ts";

@@ -37,9 +37,9 @@ const require = createRequire(import.meta.url);
 const APP_ROOT = path.resolve(import.meta.dirname, "..");
 const TSC = require.resolve("typescript/bin/tsc");
 const TYPE_ROOTS = path.join(APP_ROOT, "node_modules", "@types");
-// Under Bun, tsc only type-checks and Bun runs tests.ts itself; under Node, tsc compiles to out/ for node to run.
+// tsc only type-checks TypeScript submissions; Bun runs tests.ts itself.
 const BUN = process.versions.bun;
-const RUNTIME = BUN ? `Bun ${BUN}` : `Node ${process.versions.node}`;
+if (!BUN) throw new Error("Code Dojo runs on Bun. Start it with: bun server/main.ts");
 const GO_CACHE = process.env.GOCACHE ?? path.join(os.tmpdir(), "code-dojo-go-cache");
 
 const tsconfig = {
@@ -51,8 +51,7 @@ const tsconfig = {
     noImplicitOverride: true,
     noFallthroughCasesInSwitch: true,
     skipLibCheck: true,
-    sourceMap: true,
-    outDir: "out",
+    noEmit: true,
     typeRoots: [TYPE_ROOTS],
     types: ["node"],
   },
@@ -71,11 +70,11 @@ export const LANGUAGES: Record<LangId, Language> = {
       "tsconfig.json": JSON.stringify(tsconfig, null, 2),
       "package.json": '{ "type": "module" }\n',
     },
-    compile: { cmd: process.execPath, args: [TSC, "-p", "tsconfig.json", "--pretty", "false", ...(BUN ? ["--noEmit"] : [])] },
-    run: { cmd: process.execPath, args: BUN ? ["tests.ts"] : ["--enable-source-maps", "out/tests.js"] },
+    compile: { cmd: process.execPath, args: [TSC, "-p", "tsconfig.json", "--pretty", "false"] },
+    run: { cmd: process.execPath, args: ["tests.ts"] },
     version: { cmd: process.execPath, args: [TSC, "--version"] },
-    parseVersion: (out) => `${out.trim()} on ${RUNTIME}`,
-    install: `Bundled with the app (${BUN ? "bun" : "npm"} install).`,
+    parseVersion: (out) => `${out.trim()} on Bun ${BUN}`,
+    install: "Bundled with the app (bun install).",
   },
   python: {
     id: "python",

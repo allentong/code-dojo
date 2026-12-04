@@ -5,17 +5,14 @@
   "description": "Local practice site for writing TypeScript, Python, Rust, Go, Haskell and Java by hand",
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "bun": ">=1.4"
   },
   "scripts": {
-    "start": "node server/main.ts",
-    "start:bun": "bun server/main.ts",
-    "selftest": "node scripts/selftest.ts",
-    "selftest:bun": "bun scripts/selftest.ts",
-    "test": "node --test server/*.test.ts",
-    "test:bun": "bun test server",
-    "build": "node scripts/build-client.ts",
-    "typecheck": "tsc -p tsconfig.json && tsc -p client/tsconfig.json"
+    "start": "bun server/main.ts",
+    "selftest": "bun scripts/selftest.ts",
+    "test": "bun test server",
+    "build": "bun build client/main.ts --outfile public/app.js --target browser --format esm --minify",
+    "typecheck": "bun node_modules/typescript/bin/tsc -p tsconfig.json && bun node_modules/typescript/bin/tsc -p client/tsconfig.json"
   },
   "dependencies": {
     "@types/node": "^24.0.0",
@@ -35,7 +32,6 @@
     "@codemirror/theme-one-dark": "^6.1.2",
     "@codemirror/view": "^6.36.0",
     "@replit/codemirror-vim": "^6.4.0",
-    "esbuild": "^0.25.0",
     "marked": "^16.0.0"
   }
 }

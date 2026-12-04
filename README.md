@@ -20,27 +20,18 @@ Stop it with `Ctrl+C`, or `docker compose down` if you started it with `-d`.
 
 ### Without Docker
 
-Needs Node.js 22.18 or newer, or Bun 1.4 or newer. Languages whose toolchain isn't installed show up struck through; the rest work.
-
-```sh
-npm install --omit=dev
-npm start
-```
-
-Or with Bun:
+Needs [Bun](https://bun.sh) 1.4 or newer. Languages whose toolchain isn't installed show up struck through; the rest work.
 
 ```sh
 bun install --production --frozen-lockfile
-bun run start:bun
+bun start
 ```
-
-Under Bun, `tsc` only type-checks TypeScript submissions and Bun runs them directly. Under Node, `tsc` compiles them and Node runs the output. The tests are the same either way.
 
 Open http://127.0.0.1:3000. The terminal lists which toolchains it found:
 
 | Language | Needs on PATH | Install |
 |---|---|---|
-| TypeScript | nothing extra | comes with `npm install` or `bun install` |
+| TypeScript | nothing extra | comes with `bun install` |
 | Python | `python3` 3.10+ | https://www.python.org/downloads |
 | Rust | `rustc` | https://rustup.rs |
 | Go | `go` 1.22+ | https://go.dev/dl |
@@ -80,11 +71,10 @@ The server compiles and runs whatever code is submitted, with your user's permis
 ## Checking the exercises
 
 ```sh
-npm run selftest                        # every exercise in every installed language
-npm run selftest -- --lang rust         # one language
-npm run selftest -- --exercise 02-rle   # one exercise
-docker compose run --rm dojo npm run selftest   # all six, inside the image
-bun run selftest:bun                    # the same checks with Bun running the server code
+bun run selftest                        # every exercise in every installed language
+bun run selftest --lang rust            # one language
+bun run selftest --exercise 02-rle      # one exercise
+docker compose run --rm dojo bun run selftest   # all six, inside the image
 ```
 
 For each pair the selftest checks that the reference solution passes every test, and that the starter compiles and passes none.
@@ -109,19 +99,19 @@ exercises/32-my-exercise/
 The built client (`public/app.js`) ships in the repo. To change `client/`:
 
 ```sh
-npm install
-npm run build       # bundles client/ into public/app.js
-npm run typecheck
-npm test            # server tests (bun run test:bun runs them under Bun)
+bun install
+bun run build       # bundles client/ into public/app.js
+bun run typecheck
+bun test server     # server tests
 ```
 
 ## Layout
 
 ```
-server/      HTTP server, compile-and-run pipeline (TypeScript run directly by Node or Bun)
+server/      HTTP server, compile-and-run pipeline (TypeScript run directly by Bun)
 harness/     tiny test runner per language
 exercises/   prompts, starters, tests, reference solutions
 client/      web client source
 public/      what the browser loads
-scripts/     selftest and client build
+scripts/     selftest
 ```
