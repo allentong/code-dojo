@@ -1,5 +1,5 @@
 [
   "`map[string]*account` lets you change a balance in place through the pointer. Look up both accounts and check the balance before you change either one.",
   "`container/heap` needs a type with `Len`, `Less`, `Swap`, `Push` and `Pop`. Call `heap.Push(&q, x)` and `heap.Pop(&q)`, not the methods on your type, or the heap order breaks. `Less` compares due time, then creation number.",
-  "For Level 2, `slices.SortFunc` with `cmp.Compare(b.outgoing, a.outgoing)`, falling back to `cmp.Compare(a.id, b.id)` when that is 0. `fmt.Sprintf(\"%s(%d)\", id, total)` formats a line."
+  "For Level 2, call `slices.SortFunc` with `cmp.Compare(b.outgoing, a.outgoing)`, falling back to `cmp.Compare(a.id, b.id)` when that is 0. `fmt.Sprintf(\"%s(%d)\", id, total)` formats a line."
 ]

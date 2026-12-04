@@ -344,7 +344,7 @@ function renderPrompt(body: HTMLElement): void {
       { class: "muted small" },
       ex.starterMayPass
         ? `Your code compiles as ${SOLUTION_FILE[lang]}. The editor starts with the buggy code. Run it first and read which tests fail.`
-        : `Your code compiles as ${SOLUTION_FILE[lang]}. The starter in the editor has the exact signatures the tests call. Run early: a failing first run tells you the harness works.`,
+        : `Your code compiles as ${SOLUTION_FILE[lang]}. The starter has the exact signatures the tests call. Run it once before you write anything. A red first run means the tests can see your code.`,
     ),
   );
 }
@@ -356,7 +356,7 @@ function renderHints(body: HTMLElement): void {
   const hints = allHints();
   const shown = Math.min(a.hintsShown, hints.length);
   body.append(
-    h("p", { class: "muted" }, "Struggle for ten minutes before the first hint. Each hint gives away a bit more."),
+    h("p", { class: "muted" }, "Give it ten minutes before the first hint. Each hint gives away more than the last."),
     h(
       "ol",
       { class: "hints" },
@@ -386,7 +386,7 @@ function renderTestsTab(body: HTMLElement): void {
   if (!current) return;
   const { ex, lang } = current;
   body.append(
-    h("p", { class: "muted small" }, `The tests your code runs against, compiled as ${TESTS_FILE[lang]}. Reading them is allowed.`),
+    h("p", { class: "muted small" }, `The tests your code runs against, compiled as ${TESTS_FILE[lang]}. Reading them is fair game.`),
   );
   const holder = h("div", { class: "viewer" });
   body.append(holder);
@@ -405,7 +405,7 @@ function renderSolutionTab(body: HTMLElement): void {
         { class: "muted small" },
         a.assisted
           ? "Reference solution. Once you've read it, close this tab and write your own version from memory."
-          : "Reference solution. Compare: what did it do more simply, and what would you defend in your version?",
+          : "Reference solution. Find one thing it does more simply than yours, and one thing in yours you would defend.",
       ),
       holder,
     );
@@ -438,7 +438,7 @@ function renderSolutionTab(body: HTMLElement): void {
     h(
       "div",
       { class: "locked" },
-      h("p", null, solved ? "You solved it. Open the reference and compare approaches." : "Locked until you've made an attempt."),
+      h("p", null, solved ? "Solved. Open the reference to compare approaches." : "Locked until you've made an attempt."),
       !solved &&
         h(
           "p",
@@ -508,7 +508,7 @@ function renderResults(r: RunResult, firstSolve?: { ms: number; runs: number }):
     failed: ["bad", `${passed} of ${r.planned} tests pass.`],
     "compile-error": ["bad", "Doesn't compile."],
     crashed: ["bad", `The program crashed after ${r.tests.length} of ${r.planned} tests.`],
-    timeout: ["bad", "Stopped: took longer than the time limit."],
+    timeout: ["bad", "Stopped at the time limit."],
     unavailable: ["warn", r.note ?? "This language isn't available."],
   };
   const [kind, text] = bannerText[r.status];
@@ -769,22 +769,22 @@ function renderGuide(): void {
   byId("guide-view").replaceChildren(
     markdown(`# How to practise
 
-The goal is to get your hands back on the keyboard: reading a problem, holding the design in your head, and typing correct code without a model filling it in. The editor has syntax highlighting and bracket matching. It has no autocomplete, no snippets and no AI, on purpose.
+This is practice for writing working code from a blank editor, the way you do in an interview. Keep the design in your head and type it out yourself. The editor highlights syntax and matches brackets. It has no autocomplete, no snippets and no AI.
 
 ## The loop
 
-1. **Read the prompt, then close your eyes for a minute.** Say out loud the data structure you'll use and the two edge cases most likely to bite.
+1. **Read the prompt, then plan for a minute before typing.** Say out loud which data structure you'll use and the two edge cases most likely to break it.
 2. **Write the code in one go.** Don't run it after every line. Aim for a first attempt that compiles.
-3. **Run.** Read the compiler error word by word before you look at your code. Interviewers notice when you can read errors fast.
-4. **Timebox.** Each exercise shows a target. Struggle ten minutes before the first hint. The Solution tab unlocks after your first run; opening it before you pass marks the exercise *solved with help*.
+3. **Run.** Read the whole compiler error before you look at your code. Interviewers notice when you can read an error and go straight to the fix.
+4. **Timebox.** Each exercise shows a target time. Give it ten minutes before the first hint. The Solution tab unlocks after your first run; opening it before you pass marks the exercise *solved with help*.
 5. **After you pass, open the reference.** Note one thing it does better, or one thing you'd defend in yours.
 6. **Rotate languages.** Redo yesterday's exercise in another language. The problem is already familiar, so all the effort goes into the language.
 
 ## The tracks
 
 - **Core** (01 to 08): fundamentals. Warm up here in each new language.
-- **Patterns** (09 to 20): the patterns most coding rounds draw from: two pointers, sliding window, monotonic stack, prefix sums, trees, tries, heaps, BFS, Dijkstra, backtracking and dynamic programming. Each is framed as a real task, such as a rate limiter or a courier route.
-- **Build** (21 to 25): longer, multi-level tasks like the practical rounds many companies now run: an in-memory database, a payments ledger, a profiler, a chat history API. Finish one level before reading the next. Exercise 25 starts from plausible but buggy generated code: find what's wrong from the failing tests.
+- **Patterns** (09 to 20): two pointers, sliding window, monotonic stack, prefix sums, trees, tries, heaps, BFS, Dijkstra, backtracking and dynamic programming, the patterns most coding rounds draw on. Each one is set in a real task, like a rate limiter or a courier route.
+- **Build** (21 to 25): longer tasks in levels, like the practical rounds many companies now run. You build an in-memory database, a payments ledger, a profiler and a chat history API. Finish one level before you read the next. Exercise 25 starts from generated code that looks right and isn't. Find the bugs from the failing tests.
 - **Idioms** (26 to 31): one language's signature feature each: TypeScript generics, Rust lifetimes, Go concurrency, Haskell parser combinators, Java streams, Python generators.
 
 ## A four-week plan

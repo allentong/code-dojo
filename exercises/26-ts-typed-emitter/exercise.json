@@ -9,7 +9,7 @@
   "hints": [
     "Make the class generic over an event map: class Emitter<Events extends Record<string, unknown>>.",
     "Tie the handler to the event with a type parameter: on<K extends keyof Events>(event: K, handler: (payload: Events[K]) => void).",
-    "To allow emit(\"logout\") without a payload, type the rest of the arguments: ...args: Events[K] extends undefined ? [] : [payload: Events[K]].",
-    "At runtime, store handlers in a Map from event name to an array. Iterate over a copy of the array in emit, so changes made by handlers apply to the next emit."
+    "To allow emit(\"logout\") without a payload, type the rest parameter as a conditional tuple: ...args: Events[K] extends undefined ? [] : [payload: Events[K]].",
+    "At runtime, store handlers in a Map from event name to an array. In emit, iterate over a copy of the array, so handlers that subscribe or unsubscribe during the call only affect the next emit."
   ]
 }

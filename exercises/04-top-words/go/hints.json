@@ -1,6 +1,6 @@
 [
   "`strings.FieldsFunc(text, f)` splits `text` wherever `f(r)` is true and drops empty pieces. Make `f` report whether a rune is not an ASCII letter.",
-  "`counts := map[string]int{}` then `counts[strings.ToLower(w)]++`: a missing key reads as 0, so there is no need to check first.",
+  "`counts := map[string]int{}` then `counts[strings.ToLower(w)]++`. A missing key reads as 0, so you don't need to check first.",
   "Map iteration order is random in Go. Copy the entries into a `[]WordCount` and sort it with `slices.SortFunc(words, func(a, b WordCount) int { ... })`. `cmp.Or(cmp.Compare(b.Count, a.Count), strings.Compare(a.Word, b.Word))` compares by count descending, then word.",
   "Return `words[:min(k, len(words))]`. `min` is a builtin since Go 1.21."
 ]

@@ -2,5 +2,5 @@
   "Run the tests once with the starter. Each `Unused '@ts-expect-error' directive` error points at a call in `tests.ts` that your types should reject.",
   "`keyof Events` is the union of event names and `Events[K]` is one event's payload type. A type parameter `K extends keyof Events` on each method ties the event name to its handler and payload.",
   "A `Map<keyof Events, ...>` can't give each key its own value type. Store the handlers with the payload type erased and cast once, inside a private helper that returns `Array<(payload: Events[K]) => void>`.",
-  "For unsubscribe, wrap the handler in a new arrow function, push the wrapper, and have the returned function remove that exact wrapper with `indexOf` and `splice`. A second call finds nothing and does nothing."
+  "For unsubscribe, wrap the handler in a new arrow function, push the wrapper, and have the returned function remove that exact wrapper with `indexOf` and `splice`. On a second call, `indexOf` returns -1, so skip the `splice`."
 ]

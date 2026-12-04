@@ -1,5 +1,5 @@
 [
   "A dict from id to a small `@dataclass` with `balance` and `outgoing` covers Level 1. `from` is a keyword, so the starter names that parameter `from_`.",
-  "`heapq` turns a plain list into a min-heap. Push tuples `(due, creation_number, payment_id)`: tuples compare item by item, so the creation number breaks ties and the id is never compared. `queue[0]` peeks at the earliest without popping.",
+  "`heapq` turns a plain list into a min-heap. Push tuples `(due, creation_number, payment_id)`. Tuples compare item by item, so the creation number breaks ties and the comparison never reaches the id. `queue[0]` peeks at the earliest without popping.",
   "For Level 2, `sorted(..., key=lambda item: (-item[1].outgoing, item[0]))` sorts by total descending, then by id. Store Level 3 results as `(args, result)` with `args = (from_, to, cents)`, so one tuple comparison checks the arguments."
 ]

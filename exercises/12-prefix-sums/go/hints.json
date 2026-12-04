@@ -1,5 +1,5 @@
 [
   "Keep `prefix []int64` with `len(amounts)+1` entries in the struct. `NewFlows` fills it and `Net` subtracts two entries.",
-  "A missing map key reads as the zero value, so `counts[prefix-k]` is 0 for a prefix you haven't seen and `counts[prefix]++` just works. `map[int64]int64{0: 1}` seeds the empty prefix.",
+  "A missing map key reads as the zero value, so `counts[prefix-k]` is 0 for a prefix you haven't seen and `counts[prefix]++` needs no check. `map[int64]int64{0: 1}` seeds the empty prefix.",
   "For the first index, use the two-value form, `if start, ok := firstSeen[prefix]; ok { ... }`, and only store the index when the prefix is new."
 ]

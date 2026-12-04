@@ -7,7 +7,7 @@
   "summary": "Days until a higher price, a sliding window maximum and the largest rectangle under a bar chart, each in one pass.",
   "hints": [
     "All three ask, for each element, where the nearest bigger (or smaller) element is. Keep a stack of indexes that are still waiting for that answer.",
-    "Days until higher: walk left to right. While the newest waiting day has a lower price than today, today is its answer: pop it and record the gap. Then push today. Every day is pushed and popped at most once, so the pass is O(n).",
+    "Days until higher: walk left to right. While the newest waiting day has a lower price than today, today is its answer, so pop it and record the gap. Then push today. Every day is pushed and popped at most once, so the pass is O(n).",
     "Rolling peak: keep indexes in a deque whose values fall from front to back. Before pushing a new index, pop every smaller or equal value from the back, because it can never be the max again. Pop the front once it leaves the window. The front is the window's max.",
     "Largest rectangle: keep bars with rising heights on a stack. When a lower bar arrives, each taller bar you pop has found its right edge, and its left edge is just past the bar below it on the stack. One extra bar of height 0 at the end flushes the rest."
   ]

@@ -11,10 +11,10 @@ func ParallelMap[T, R any](
 ) ([]R, error)
 ```
 
-- Results come back in input order: `out[i]` is the result of `fn(ctx, inputs[i])`.
+- Return results in input order. `out[i]` is the result of `fn(ctx, inputs[i])`.
 - At most `workers` calls to `fn` run at the same time. `workers` is at least 1.
 - When a call fails, cancel the context passed to the other calls, stop starting new ones, and return the first error. The result slice is `nil` in that case.
-- When the caller's `ctx` is cancelled, return `ctx.Err()` promptly.
+- When the caller's `ctx` is cancelled, return `nil` and `ctx.Err()` promptly.
 - Return only after every goroutine you started has finished. No leaks.
 - Empty input returns an empty result and no error.
 

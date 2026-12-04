@@ -1,5 +1,5 @@
 [
   "Use `let lo` and `let hi` for the window and loop with `while (lo < hi)`. Remember the answer can be `xs.length`, which is not a valid index.",
   "JavaScript numbers are floats, so `(lo + hi) / 2` can be fractional. Wrap it in `Math.floor` before using it as an index.",
-  "With `readonly number[]` you can read `xs[mid]` but not change the array, which is exactly what a search needs."
+  "The parameter is `readonly number[]`, so you can read `xs[mid]` and any write to the array is a compile error."
 ]

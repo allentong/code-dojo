@@ -7,8 +7,8 @@ A food ordering app builds set menus from its dishes and reads voice orders type
 `bundles(prices, budget)` returns every combination of prices whose total is exactly `budget`. Each price can be used any number of times.
 
 - Prices are distinct positive integers, in any order. `budget` is 0 or more.
-- Each bundle is listed once, in ascending order. The list is in lexicographic order.
-- No bundle fits: return an empty list. `budget` 0: return one empty bundle, `[[]]`.
+- List each bundle once, with its prices in ascending order. Sort the bundles lexicographically.
+- If no bundle fits, return an empty list. If `budget` is 0, return one empty bundle, `[[]]`.
 
 ```
 bundles([2, 3, 6, 7], 7)  ->  [[2, 2, 3], [7]]
@@ -28,7 +28,7 @@ orderings(["pizza", "noodles", "curry"])  ->
 
 ## Split a phrase
 
-`splitPhrase(text, words)` returns every way to cut `text` into words from the dictionary `words`. A word can be used any number of times. Each result is the words joined by single spaces, and the results are sorted.
+`splitPhrase(text, words)` returns every way to cut `text` into words from the dictionary `words`. A word can be used any number of times. Join each result's words with single spaces, and sort the results.
 
 - `text` has at least one letter. Text and words are lowercase `a` to `z`. Dictionary words are distinct and not empty.
 

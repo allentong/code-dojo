@@ -1,6 +1,6 @@
 # Price alerts and rolling peaks
 
-A market dashboard alerts traders when a price next goes up, and an ops panel shows the slowest request among the last k. Write the three functions behind it. Each one takes a single pass over its input.
+A market dashboard alerts traders when a price next goes up, and an ops panel shows the slowest request among the last k. Write the three functions behind them. Each one takes a single pass over its input.
 
 ## Days until a higher price
 

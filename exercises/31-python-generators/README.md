@@ -1,6 +1,6 @@
 # Lazy log pipeline (Python)
 
-A service writes more log lines than fit in memory, and some sources never end. Build the stages of a pipeline that handles one record at a time, using generators.
+A service writes more log lines than fit in memory, and some sources never end. Use generators to build the stages of a pipeline that handles one record at a time.
 
 ```python
 records = parse_records(open("app.log"))   # nothing has been read yet
@@ -27,8 +27,8 @@ class Record:
    - A line with no level, or whose timestamp is not an integer, raises `ValueError("line N: malformed record")`. N counts every input line from 1, including skipped ones. Raise it when the consumer reaches that line, not before.
 2. `sliding_windows(items, size)` yields every run of `size` neighbouring items as a tuple. `[1, 2, 3, 4]` with size 2 gives `(1, 2)`, `(2, 3)`, `(3, 4)`. Fewer than `size` items give nothing.
 3. `chunked(items, n)` yields lists of `n` items, then a shorter list for any leftovers. It never yields an empty list.
-4. `merge_sorted(*streams, key=None)` merges streams that are each sorted by `key` (by the items themselves when `key` is None) into one sorted stream. On equal keys, the item from the earlier stream comes first.
-5. `timed(label, sink, clock=time.perf_counter)` is a context manager. When the block ends, it appends `(label, seconds)` to the list `sink`, where `seconds` is the difference between two `clock()` readings. It records the time even when the block raises, and lets the exception through.
+4. `merge_sorted(*streams, key=None)` merges streams that are each sorted by `key` into one sorted stream. When `key` is None, compare the items themselves. On equal keys, the item from the earlier stream comes first.
+5. `timed(label, sink, clock=time.perf_counter)` is a context manager. When the block ends, it appends `(label, seconds)` to the list `sink`, where `seconds` is the `clock()` reading at exit minus the reading at entry. It records the time even when the block raises, and lets the exception through.
 
 | Call | Yields |
 |---|---|
@@ -42,4 +42,4 @@ The tests feed endless inputs such as `itertools.count()`, and inputs that fail 
 
 - Stages 1 to 4 return iterators, not lists, and read nothing until the first `next()`.
 - Read only what you need. The first k records read the lines up to the k-th record's line. The first k windows of size s read s + k - 1 items. The first k chunks of n read k * n items. `merge_sorted` reads at most one item ahead in each stream.
-- `sliding_windows` and `chunked` raise `ValueError` for a size below 1 as soon as they are called, before any item is read.
+- `sliding_windows` and `chunked` raise `ValueError` for a size below 1 at call time, before they read any item.

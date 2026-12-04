@@ -8,9 +8,9 @@
   "hints": [
     "fmap applies f to the result and leaves the remaining input alone: Parser $ \\s -> case runParser p s of Nothing -> Nothing; Just (a, rest) -> Just (f a, rest).",
     "pure x consumes nothing. For <*>, run the function parser, then run the argument parser on what's left.",
-    ">>= runs p, then feeds the result to f and runs the parser f returns on the remaining input.",
+    "p >>= f runs p, passes its result to f, then runs the parser f returns on the remaining input.",
     "empty always fails. p <|> q tries p on the input and, if it fails, tries q on the same input.",
-    "chainl1 p op: parse one p, then loop: try op followed by p, combine with the accumulator, repeat; when that fails, return the accumulator.",
+    "For chainl1 p op, parse one p as the accumulator. Then keep trying op followed by p, folding each result into the accumulator. When that fails, return the accumulator.",
     "For division by zero, write term with do-notation so you can look at the divisor and return empty when it is 0."
   ]
 }

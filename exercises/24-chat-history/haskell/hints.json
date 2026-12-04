@@ -1,5 +1,5 @@
 [
   "Keep `IntMap Message` for live messages and `Map String IntSet` for each channel's live ids, in a record with strict fields. Functions that change the store return `(result, newStore)`; on failure return the old store unchanged.",
   "`IntSet.split x ids` gives the ids below x and the ids above x. `take n (IntSet.toDescList below)` is a before page, and `reverse (take n (IntSet.toAscList above))` is an after page. Both lists are built lazily, so `take` stops early instead of walking the whole channel.",
-  "`Map.insertWith max` keeps the read marker from moving backwards. For mentions, look at every suffix of the text (`tails`) that starts with `'@' : user` and check the character after it."
+  "`Map.insertWith max` keeps the read marker from moving backwards. For mentions, use `tails` to look at every suffix of the text that starts with `'@' : user`, and check the character after it."
 ]

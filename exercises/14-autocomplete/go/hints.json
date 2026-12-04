@@ -1,5 +1,5 @@
 [
   "Words are lowercase a to z, so a node's children fit in `[26]*trieNode`, indexed by `word[i] - 'a'`. A nil entry means no child.",
-  "Keep an `isWord bool` next to the score: a score of 0 is a real score, not \"no word here\".",
+  "Keep an `isWord bool` next to the score, because a score of 0 is a real score, not \"no word here\".",
   "`slices.SortFunc` with `cmp.Or(cmp.Compare(y.score, x.score), cmp.Compare(x.word, y.word))` sorts by score descending, then alphabetically."
 ]

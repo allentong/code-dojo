@@ -7,7 +7,7 @@
   "summary": "Check that (), [] and {} open and close in the right order.",
   "hints": [
     "Walk the string once. A closing bracket must match the most recent opening bracket that hasn't been closed yet.",
-    "\"Most recent one not yet closed\" is a stack: push on open, pop on close.",
+    "\"Most recent one not yet closed\" is a stack. Push on open, pop on close.",
     "There are two ways to fail: a closer arrives when the stack is empty or its top doesn't match, or the input ends with openers still on the stack."
   ]
 }

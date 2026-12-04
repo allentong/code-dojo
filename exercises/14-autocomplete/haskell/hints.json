@@ -1,5 +1,5 @@
 [
-  "The autocomplete is a persistent value: `add` and `remove` return a new one. A trie node can be a record `Node { score :: !(Maybe Int), count :: !Int, children :: !(Map Char Autocomplete) }`, so `empty` is a node with no children.",
+  "The autocomplete is a persistent value, so `add` and `remove` return a new one. A trie node can be a record `Node { score :: !(Maybe Int), count :: !Int, children :: !(Map Char Autocomplete) }`, so `empty` is a node with no children.",
   "`Map.findWithDefault empty c` gives the child to walk into, creating it if needed. In `remove`, `Map.update` takes a function returning `Maybe`, and `Nothing` drops the child, which is how a branch with no words left goes away.",
   "`sortOn (\\(word, s) -> (Down s, word))` sorts by score descending, then alphabetically. Build each word with the path reversed and `reverse` it once at the end."
 ]

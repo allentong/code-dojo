@@ -6,9 +6,9 @@
   "skills": ["trie", "custom sort order", "keeping counts in sync"],
   "summary": "A trie of scored words with prefix counts and top-k completions.",
   "hints": [
-    "Walking a prefix letter by letter should land you on the one node that sits above every word with that prefix. That is a trie: one node per prefix, children keyed by the next letter.",
+    "Walking a prefix letter by letter should land you on the one node that sits above every word with that prefix. That is a trie, with one node per prefix and children keyed by the next letter.",
     "Mark where a word ends by storing its score in that node. An optional score works better than a sentinel like -1, because scores can be negative.",
-    "For countPrefix, keep in every node the number of stored words in its subtree. Before you change those counts in add and remove, check whether the word is already stored: replacing a score or removing a missing word must not change any count.",
+    "For countPrefix, keep in every node the number of stored words in its subtree. Before you change those counts in add and remove, check whether the word is already stored. Replacing a score or removing a missing word must not change any count.",
     "For complete, find the prefix node, collect every word below it with its score, then sort by score descending and word ascending, and keep the first k."
   ]
 }

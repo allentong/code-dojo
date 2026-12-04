@@ -6,8 +6,8 @@
   "skills": ["diffing sequences", "hash map counting", "sorting with tie-breaks", "multi-level spec"],
   "summary": "Turn sampled call stacks into start and end events, folded stacks and a self-time ranking.",
   "hints": [
-    "Level 1 only ever compares two stacks: the previous one and the current one. Write that comparison as its own small function that appends events.",
-    "The common prefix is the number of leading positions where both stacks hold the same name. Everything past it in the old stack ends, everything past it in the new stack starts.",
+    "Level 1 only ever compares two stacks, the previous one and the current one. Write that comparison as its own small function that appends events.",
+    "The common prefix is the number of leading positions where both stacks hold the same name. Everything past it in the old stack ends, and everything past it in the new stack starts.",
     "Closing the frames left open after the last sample is the same comparison again, against an empty stack.",
     "For levels 2 and 3, count into a hash map keyed by the joined stack or the innermost name, then sort the entries once at the end. A sample's duration is the next sample's ts minus its own."
   ]

@@ -2,7 +2,7 @@
 
 You're building the storage layer of a small key-value service. The database holds records. Each record has a key and a set of named fields, and every field holds a string.
 
-The task has four levels. Each level adds to the API of the one before, so finish a level (its tests start with `L1 `, `L2 `, ...) before you read the next.
+The task has four levels. Each level adds to the API of the one before, so finish a level before you read the next. A level's tests start with `L1 `, `L2 `, and so on.
 
 Every call gets a timestamp `ts`, a 64-bit integer. Timestamps strictly increase from one call to the next. Levels 1 and 2 don't use them yet.
 
@@ -48,12 +48,12 @@ get(14, "session-1", "token")  -> "abc"
 get(15, "session-1", "token")  -> none
 ```
 
-You can remove expired fields eagerly or just skip them when you read. Either is fine.
+You can remove expired fields eagerly or skip them when you read. Either works.
 
 ## Level 4: backup and restore
 
 - `backup(ts)` saves a snapshot of the whole database and returns how many records have at least one live field.
-- `restore(ts, backupTs)` replaces the database with the latest backup taken at or before `backupTs`. Such a backup always exists. Backups stay available after a restore, so the same one can be restored again.
+- `restore(ts, backupTs)` replaces the database with the latest backup taken at or before `backupTs`. Such a backup always exists. Backups stay available after a restore, so you can restore the same one again.
 - A field with a TTL keeps the lifetime it had left at backup time, counted again from the restore's `ts`.
 
 ```
@@ -66,6 +66,6 @@ get(55, "session-1", "token")  -> none
 
 ## Size
 
-The last test makes 100,000 mixed calls on 2,000 records with up to 50 fields each, including a few backups and restores. Each call should only touch the record it names: a single flat list of all fields, or a sweep of the whole database for expired fields on every call, won't finish in time.
+The last test makes 100,000 mixed calls on 2,000 records with up to 50 fields each, including a few backups and restores. Each call should touch only the record it names. A single flat list of all fields won't finish in time, and neither will a sweep of the whole database for expired fields on every call.
 
 In Haskell the database is a persistent value. Functions that change it return the new database, paired with the result when there is one.

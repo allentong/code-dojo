@@ -1,5 +1,5 @@
 [
   "Put your fields in the struct, for example `capacity int` and a `map[K]...`. Inside methods the type parameters are in scope, so `var zero V; return zero, false` is how you return \"nothing\" for any V.",
   "`container/list` is a ready-made doubly linked list: `PushFront`, `MoveToFront`, `Back` and `Remove` are all O(1), and each returns or takes a `*list.Element` you can keep in your map.",
-  "`list.Element.Value` has type `any`, so you need a type assertion to read it back, e.g. `el.Value.(*entry[K, V])` for a small `entry` struct you define. Store the key in it too: when you evict `Back()`, you need the key to `delete` it from the map."
+  "`list.Element.Value` has type `any`, so you need a type assertion to read it back, e.g. `el.Value.(*entry[K, V])` for a small `entry` struct you define. Store the key in it too. When you evict `Back()`, you need the key to `delete` it from the map."
 ]

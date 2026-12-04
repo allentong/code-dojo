@@ -1,5 +1,5 @@
 [
   "A `Map<string, TrieNode>` per node works well for children. Type the score as `number | undefined` so 0 and negative scores still mark a word.",
-  "Build each word as you go down: an inner function `collect(node, word)` that calls itself with `word + ch` for each child.",
-  "`array.sort((a, b) => b.score - a.score || ...)` sorts by score descending, and the part after `||` breaks ties. Compare words with `<` and `>`: `localeCompare` depends on the locale."
+  "Build each word as you go down. An inner function `collect(node, word)` can call itself with `word + ch` for each child.",
+  "`array.sort((a, b) => b.score - a.score || ...)` sorts by score descending, and the part after `||` breaks ties. Compare words with `<` and `>`, because `localeCompare` depends on the locale."
 ]

@@ -9,6 +9,6 @@
     "Iterate over the lines with their 1-based numbers. Trim first, then skip blanks and comments.",
     "Find the index of the first '='. Everything before it is the key, everything after is the value. Trim both.",
     "Check the three errors in the order the rules list them, and return as soon as one fires.",
-    "Use the error type your language prefers rather than strings or exceptions-for-everything. The starter shows the shape."
+    "Use the error type your language prefers, not bare strings or a generic exception. The starter shows the shape."
   ]
 }

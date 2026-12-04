@@ -1,8 +1,8 @@
 # Payments ledger
 
-You're building the money side of a small payments app. Accounts hold balances in whole cents, and every change goes through one ledger that moves money, reports who spends the most, survives retried requests and runs payments on a schedule.
+You're building the money side of a small payments app. Accounts hold balances in whole cents. Every change goes through one ledger, which moves money, reports the top spenders, handles retried requests and runs scheduled payments.
 
-The task has four levels. Each level adds to the API of the one before, so finish a level (its tests start with `L1 `, `L2 `, ...) before you read the next.
+The task has four levels. Each level adds to the API of the one before, so finish a level before you read the next. A level's tests start with `L1 `, `L2 `, and so on.
 
 Every call gets a timestamp `ts`, a 64-bit integer. Timestamps strictly increase from one call to the next. Levels 1 to 3 don't use them yet. Amounts are positive integers in cents. Where a call can fail it returns none; each starter shows how your language spells that.
 
@@ -25,7 +25,7 @@ deposit(7, "linus", 100)             -> none     no such account
 ## Level 2: top spenders
 
 - `topSpenders(ts, n)` returns up to `n` accounts as `"id(total)"`, where total is all the money that has left the account: successful transfers and, from Level 4, payments that ran. Deposits, money received and failed transfers don't count.
-- The highest total comes first. Equal totals go in id order, compared as plain strings. Accounts that never spent anything are included with 0.
+- The highest total comes first. Equal totals go in id order, compared as plain strings. Include accounts that never spent anything, with a total of 0.
 
 ```
 ada, grace and linus each hold 1000
@@ -39,12 +39,12 @@ topSpenders(15, 2)    -> ["linus(500)", "ada(350)"]
 
 ## Level 3: safe retries
 
-A client that times out sends the same request again. An idempotency key makes that safe: the retry gets the first answer instead of moving the money twice.
+A client that times out sends the same request again. An idempotency key makes that safe. The retry gets the first answer instead of moving the money twice.
 
-- `transferOnce(ts, key, from, to, cents)`: the first call with a key works like `transfer` and remembers its arguments and its result.
+- The first `transferOnce(ts, key, from, to, cents)` call with a key works like `transfer` and remembers its arguments and its result.
 - A later call with the same key and the same `from`, `to` and `cents` moves nothing and returns the stored result, even if the balances changed since.
 - The same key with different arguments returns none and changes nothing.
-- Failed calls are remembered too. Retrying a key whose first call failed returns none, even if the transfer would succeed now.
+- The ledger remembers failed calls too. Retrying a key whose first call failed returns none, even if the transfer would succeed now.
 - Keys belong to `transferOnce`. A plain `transfer` never looks at them.
 
 ```
@@ -59,7 +59,7 @@ transferOnce(13, "key-1", "ada", "grace", 301)   -> none    same key, different 
 
 - `schedulePayment(ts, id, cents, delay)` schedules `cents` to leave account `id` at time `ts + delay`, where `delay` is at least 1. It returns a payment id: `"payment1"`, `"payment2"`, ..., counted across all accounts. It returns none if the account doesn't exist, and a failed call uses up no number.
 - Every call first runs all payments due at or before its own `ts`, in order of due time, then creation order. Only then does it do its own work. So a payment due at 20 has already run when a call at 20 arrives.
-- Funds are checked when a payment runs, not when it's scheduled. If the balance is too small at that moment, the payment is dropped and never retried.
+- The ledger checks funds when a payment runs, not when it's scheduled. If the balance is too small at that moment, it drops the payment and never retries it.
 - A payment that runs counts as outgoing for `topSpenders`. The money leaves the ledger; a payment has no receiving account.
 - `cancelPayment(ts, id, paymentId)` cancels a pending payment of account `id` and returns true. It returns false if the payment doesn't exist, already ran, was dropped, was already cancelled, or belongs to another account.
 

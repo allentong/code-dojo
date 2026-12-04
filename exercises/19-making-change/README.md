@@ -1,6 +1,6 @@
 # Making change
 
-A self-checkout kiosk pays out change from its coin tubes, and a courier picks delivery slots from a list of offers. Both are small dynamic programming problems: solve every smaller amount or shorter list first, then build on those answers.
+A self-checkout kiosk pays out change from its coin tubes, and a courier picks delivery slots from a list of offers. Both are small dynamic programming problems. Solve every smaller amount or shorter list first, then build on those answers.
 
 Write three functions.
 
@@ -16,8 +16,8 @@ Write three functions.
 
 `waysToPay(coins, amount)` counts the combinations of coins that add up to exactly `amount`.
 
-- Order doesn't matter: 1 + 2 and 2 + 1 are the same combination.
-- An amount of 0 has exactly one way to pay it: no coins.
+- Order doesn't matter, so 1 + 2 and 2 + 1 are the same combination.
+- An amount of 0 has exactly one way to pay it, with no coins.
 - The count can exceed 2^31, so return a 64-bit integer.
 
 ## Best schedule
@@ -42,5 +42,5 @@ Write three functions.
 
 ## Limits
 
-- `amount` is at most 10,000, with up to 10 denominations. Plain recursion without remembering results never finishes at that size. A table filled from 0 upwards also avoids a call stack 10,000 frames deep.
+- `amount` is at most 10,000, with up to 10 denominations. Plain recursion without memoization never finishes at that size. A table filled from 0 upwards also avoids a call stack 10,000 frames deep.
 - `payouts` has up to 1,000,000 slots. One test runs that size within 2 seconds, so make a single pass.

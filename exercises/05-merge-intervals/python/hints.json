@@ -1,5 +1,5 @@
 [
-  "`sorted(intervals)` returns a new list and leaves the caller's alone; `intervals.sort()` would reorder it. Tuples compare element by element, so no key is needed to sort by start.",
+  "`sorted(intervals)` returns a new list and leaves the caller's alone. `intervals.sort()` would reorder it in place. Tuples compare element by element, so no key is needed to sort by start.",
   "Loop with `for start, end in ...` and look at `merged[-1]` for the interval you are growing. Check `if merged` first, because `merged[-1]` on an empty list raises IndexError.",
   "Tuples are immutable, so you can't extend `merged[-1][1]` in place. Replace the whole tuple: `merged[-1] = (last_start, max(last_end, end))`."
 ]

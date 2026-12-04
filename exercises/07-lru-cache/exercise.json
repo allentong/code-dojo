@@ -6,9 +6,9 @@
   "skills": ["data structure design", "generics", "O(1) operations"],
   "summary": "Fixed-capacity cache that evicts the least recently used key.",
   "hints": [
-    "You need two things at once: find a key fast (a hash map) and know which key was used longest ago (some ordering).",
+    "You need two structures at once. A hash map finds a key fast, and some ordering tracks which key was used longest ago.",
     "The classic O(1) design is a hash map from key to a node in a doubly linked list. Move a node to the front on every get or put, and evict from the back.",
-    "A simpler O(log n) design: give every access an increasing tick. Keep key -> (tick, value) and an ordered map tick -> key. The smallest tick is the least recently used.",
+    "A simpler O(log n) design gives every access an increasing tick. Keep key -> (tick, value) and an ordered map tick -> key. The smallest tick is the least recently used.",
     "Updating an existing key also counts as a use. Refresh its position, and don't evict anything because of it."
   ]
 }

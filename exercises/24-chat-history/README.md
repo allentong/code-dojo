@@ -4,7 +4,7 @@ A chat app keeps the messages of every channel in one store. Build that store in
 
 Message ids come from one counter that starts at 1 and is shared by all channels. An id is never reused, even after its message is removed.
 
-In Haskell the store is a pure value: every function that changes it returns the new store, paired with the result when there is one.
+In Haskell the store is a pure value. Every function that changes it returns the new store, paired with the result when there is one.
 
 ## Level 1: post, edit, remove
 
@@ -12,7 +12,7 @@ A message has an `id`, a `channel`, an `author`, its `text` and an `edited` flag
 
 - `post(channel, author, text)` stores a new message with `edited` false and returns its id.
 - `edit(id, author, text)` replaces the text and sets `edited` to true. Only the author can edit. It returns false and changes nothing if the id is unknown, the message was removed, or `author` didn't write it.
-- `remove(id, author)` deletes the message. Same rules as `edit`.
+- `remove(id, author)` deletes the message. It follows the same rules as `edit`.
 - `get(id)` returns the message, or nothing if the id is unknown or removed.
 
 A removed message is gone. No method returns it again.
@@ -38,7 +38,7 @@ post("general", "ada", "back")     -> 3
 | before `b` | the newest `limit` messages with id < `b` |
 | after `a` | the oldest `limit` messages with id > `a` |
 
-- Clamp `limit` to 1..100: 0 or a negative limit means 1, and 250 means 100.
+- Clamp `limit` to 1..100, so 0 or a negative limit means 1 and 250 means 100.
 - Removed messages never appear and don't count toward the limit.
 - A cursor is only a number to compare ids with. It can be a removed id or an id from another channel.
 - An unknown channel has an empty history.
@@ -57,9 +57,9 @@ One test posts 100,000 messages to one channel, then fetches 10,000 pages with c
 
 ## Level 3: read state
 
-- `markRead(user, channel, id)` records that `user` has read `channel` up to `id`. It never moves backwards: marking an older id than the current one changes nothing.
-- `unreadCount(user, channel)` counts the user's unread messages in the channel: messages with an id above the user's last read id that aren't removed and weren't written by the user. A user who never called `markRead` has read nothing.
-- `mentions(user, channel)` returns the ids of the user's unread messages (same definition) whose current text mentions the user, newest first.
+- `markRead(user, channel, id)` records that `user` has read `channel` up to `id`. It never moves backwards, so marking an older id than the current one changes nothing.
+- `unreadCount(user, channel)` counts the user's unread messages in the channel. A message is unread if its id is above the user's last read id, it isn't removed, and the user didn't write it. A user who never called `markRead` has read nothing.
+- `mentions(user, channel)` returns the ids of the user's unread messages whose current text mentions the user, newest first. Unread means the same as in `unreadCount`.
 
 A text mentions `ada` when it contains `@ada` followed by the end of the text or by a character that isn't an ASCII letter, digit or underscore. Matching is case-sensitive. Check every `@ada` in the text, not only the first.
 

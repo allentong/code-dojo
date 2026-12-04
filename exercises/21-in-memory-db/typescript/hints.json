@@ -1,5 +1,5 @@
 [
-  "A `Map<string, Map<string, Field>>` fits: the outer map finds the record, the inner one finds the field. Store `{ value, expiresAt }` and use `Infinity` as the expiry of a plain `set`, so `ts < expiresAt` works for every field.",
+  "A `Map<string, Map<string, Field>>` fits. The outer map finds the record and the inner one finds the field. Store `{ value, expiresAt }` and use `Infinity` as the expiry of a plain `set`, so `ts < expiresAt` works for every field.",
   "`[...fields.keys()]` copies the names into an array. `.sort()` with no comparator orders strings by UTF-16 code units, which is what the tests expect. Filter with `name.startsWith(prefix)` before you sort.",
   "A backup has to be a new `Map` of new inner `Map`s. Copying only the outer map shares the inner ones, and later writes change the backup."
 ]

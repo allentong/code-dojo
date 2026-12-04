@@ -1,5 +1,5 @@
 [
   "`floor (fromIntegral a * (fromIntegral b / fromIntegral c :: Double))` divides in floating point first, and `100 * 0.29` comes out as 28.999... Stay in `Int`: ``(a * b) `divMod` c`` gives the exact share and remainder for non-negative values.",
-  "Read the key passed to `sortOn` slowly: `Down` reverses an order, so ask which part of the key should be reversed. Then look at what the list comprehension that builds `bumped` keeps from each pair.",
-  "`floor` rounds -33.3 down to -34, so negative totals need their own handling: split `abs totalCents` and negate the shares at the end. For cents, pad `show rest` to two characters."
+  "Read the key passed to `sortOn` slowly. `Down` reverses an order, so ask which part of the key should be reversed. Then look at what the list comprehension that builds `bumped` keeps from each pair.",
+  "`floor` rounds -33.3 down to -34, so negative totals need their own handling. Split `abs totalCents` and negate the shares at the end. For cents, pad `show rest` to two characters."
 ]

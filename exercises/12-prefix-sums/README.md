@@ -4,7 +4,7 @@ A ledger keeps one net amount per day for an account, in cents. Positive days ar
 
 ## Net over a range
 
-`Flows(amounts)` is built once from the ledger. `net(from, to)` returns the sum of `amounts[from..to)`: day `from` is included and day `to` is not. `0 <= from <= to <= n`, and an empty range (`from == to`) is 0.
+`Flows(amounts)` is built once from the ledger. `net(from, to)` returns the sum of the half-open range `amounts[from..to)`, which includes day `from` and excludes day `to`. `0 <= from <= to <= n`, and an empty range (`from == to`) is 0.
 
 ```
 flows = Flows([500, -200, 300, -1000, 250])
@@ -24,7 +24,7 @@ amounts = [100, -100, 100, -100], k = 0  ->  4
   days 0 to 1, days 1 to 2, days 2 to 3, and all four days
 ```
 
-Amounts can be negative, so a sliding window doesn't work here: adding a day can make the sum go down. The count can pass 2^31, so it is a 64-bit integer.
+Amounts can be negative, so a sliding window doesn't work here. Adding a day can make the sum go down. The count can pass 2^31, so it is a 64-bit integer.
 
 ## Longest break-even run
 
@@ -38,4 +38,4 @@ Amounts can be negative, so a sliding window doesn't work here: adding a day can
 
 ## Limits
 
-Ledgers have up to 200,000 days. Totals fit in a 64-bit integer. The tests make 1,000,000 `net` calls on a 100,000-day ledger and run the other two functions on 200,000 days. Summing every range is O(n^2) and won't finish: aim for O(n) overall.
+Ledgers have up to 200,000 days. Totals fit in a 64-bit integer. The tests make 1,000,000 `net` calls on a 100,000-day ledger and run the other two functions on 200,000 days. Summing every range is O(n^2) and won't finish. Aim for O(n) overall.

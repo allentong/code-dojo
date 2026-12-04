@@ -6,9 +6,9 @@
   "skills": ["dynamic programming", "bottom-up tables", "64-bit counts"],
   "summary": "Fewest coins, ways to pay, and the best set of non-adjacent delivery slots.",
   "hints": [
-    "Each answer for a big input is built from answers to smaller inputs. Ask: what was the last coin, or was the last slot taken?",
-    "Fewest coins: the best way to make amount a uses some last coin c, so it is 1 plus the best way to make a - c. Fill a table from 0 up to the amount.",
-    "Ways to pay: to count each combination once, add coins one denomination at a time. With the coin loop outside the amount loop, 1 + 2 and 2 + 1 are not counted twice.",
-    "Best schedule: for each slot, either skip it (keep the best total so far) or take it (its payout plus the best total two slots back). Two running numbers are enough."
+    "Build each answer from the answers to smaller inputs. Ask what the last coin was, or whether the last slot was taken.",
+    "Fewest coins: the best way to make amount a ends with some coin c, so it uses one coin more than the best way to make a - c. Fill a table from 0 up to the amount.",
+    "Ways to pay: to count each combination once, add coins one denomination at a time. With the coin loop outside the amount loop, you never count 1 + 2 and 2 + 1 as two combinations.",
+    "Best schedule: for each slot, either skip it and keep the best total so far, or take it and add its payout to the best total two slots back. Two running numbers are enough."
   ]
 }

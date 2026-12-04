@@ -16,6 +16,6 @@ newtype Parser a = Parser { runParser :: String -> Maybe (a, String) }
    factor = number | '(' expr ')'
    ```
 
-4. `evaluate` skips leading spaces, parses an `expr`, and requires that the whole input is used. It returns `Nothing` on a syntax error or a division by zero.
+4. `evaluate` skips leading spaces, parses an `expr`, and requires the parse to consume the whole input. It returns `Nothing` on a syntax error or a division by zero.
 
 Division is `div`, which rounds toward negative infinity: `(1 - 8) / 2` is `-4`. Numbers are non-negative literals. There is no unary minus.

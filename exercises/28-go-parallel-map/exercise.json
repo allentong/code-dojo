@@ -6,10 +6,10 @@
   "skills": ["goroutines", "channels", "context cancellation", "sync.WaitGroup", "generics"],
   "summary": "Apply a function to every input with at most N goroutines, cancelling on the first error.",
   "hints": [
-    "Write results into a pre-sized slice by index (out[i] = r). Each index is written by one goroutine, so no lock is needed for the slice.",
+    "Write results into a pre-sized slice by index, out[i] = r. Only one goroutine writes each index, so the slice needs no lock.",
     "Derive ctx, cancel := context.WithCancel(parent) and defer cancel(). Pass this ctx to fn, so cancelling it reaches every running call.",
     "Bound concurrency with a buffered channel used as a semaphore, or start exactly `workers` goroutines that read indexes from a jobs channel.",
     "Record only the first error, with sync.Once or a mutex, and call cancel() right after.",
-    "Wait for every goroutine (sync.WaitGroup) before returning. Then check: first error, else parent ctx.Err(), else the results."
+    "Wait for every goroutine with a sync.WaitGroup before returning. Then return the first error if there is one, else the parent ctx.Err() if it is non-nil, else the results."
   ]
 }

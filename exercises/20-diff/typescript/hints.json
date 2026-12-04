@@ -1,5 +1,5 @@
 [
-  "`Array.from({ length: n + 1 }, (_, j) => j)` builds the first row of the edit distance table: turning the empty string into the first j characters of b takes j inserts.",
+  "`Array.from({ length: n + 1 }, (_, j) => j)` builds the first row of the edit distance table. Turning the empty string into the first j characters of b takes j inserts.",
   "For the LCS table, `Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0))` gives rows that don't share storage. `new Array(n + 1).fill(new Array(m + 1))` puts the same row object in every slot.",
   "Strings index by UTF-16 code unit, so `a[i]` is fine for the ASCII inputs here. Template literals such as `` `- ${line}` `` build the output lines."
 ]

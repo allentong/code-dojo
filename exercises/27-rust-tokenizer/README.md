@@ -18,4 +18,4 @@ Token rules:
 - `pos` is the **byte** offset where the token starts.
 - After yielding an error the iterator is finished and returns `None`.
 
-The types and the `Lexer` struct are in the starter. You write `Iterator::next` (where the lifetimes have to line up) and `tokenize`, which collects the iterator into a `Result`.
+The types and the `Lexer` struct are in the starter. You write `Iterator::next` and `tokenize`. `next` is where the lifetimes have to line up. `tokenize` collects the iterator into a `Result`.

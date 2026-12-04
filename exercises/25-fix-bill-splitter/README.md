@@ -1,6 +1,6 @@
 # Fix the bill splitter
 
-Someone generated this bill splitter with an assistant. It looks right and passes the obvious cases, but the tests show it isn't. Find the bugs and fix them. Don't rewrite it from scratch unless you must: the structure is fine.
+Someone generated this bill splitter with an assistant. It looks right and passes the obvious cases, but the tests show it isn't. Find the bugs and fix them. Don't rewrite it from scratch unless you must. The structure is fine.
 
 The starter is the buggy code. Run the tests, read what fails, and work from there.
 

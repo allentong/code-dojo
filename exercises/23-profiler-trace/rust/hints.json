@@ -1,5 +1,5 @@
 [
-  "Keep the previous stack as a borrowed slice, `let mut open: &[String] = &[];`, and point it at `&sample.stack` after each sample. No cloning of whole stacks is needed.",
+  "Keep the previous stack as a borrowed slice, `let mut open: &[String] = &[];`, and point it at `&sample.stack` after each sample. You never need to clone a whole stack.",
   "`from.iter().zip(to).take_while(|(a, b)| a == b).count()` gives the common prefix length. `from[common..].iter().rev()` walks the frames to end, innermost first.",
   "A `BTreeMap<String, usize>` keyed by `stack.join(\";\")` iterates in byte order, so level 2 needs no extra sort. For level 3, `samples.windows(2)` pairs each sample with the next, and `sort_by_key(|&(name, total)| (Reverse(total), name))` gives the ranking."
 ]

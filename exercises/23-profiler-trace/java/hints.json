@@ -1,5 +1,5 @@
 [
-  "Records give you `equals`, `hashCode` and `toString` for free, so the tests can compare whole `List<Event>` values. Keep the previous stack in a `List<String>` variable that starts as `List.of()`.",
+  "Records generate `equals`, `hashCode` and `toString`, so the tests can compare whole `List<Event>` values. Keep the previous stack in a `List<String>` variable that starts as `List.of()`.",
   "`String.join(\";\", stack)` builds the folded key. A `TreeMap<String, Integer>` with `merge(key, 1, Integer::sum)` counts and keeps keys in `compareTo` order, which compares character codes.",
   "Self times can pass `Integer.MAX_VALUE`, so sum them as `long`. `Map.Entry.<String, Long>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey())` sorts the entries, and `limit(k)` keeps at most k."
 ]

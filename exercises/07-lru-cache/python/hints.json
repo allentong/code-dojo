@@ -1,5 +1,5 @@
 [
-  "`collections.OrderedDict` remembers insertion order and can reorder in O(1): `move_to_end(key)` marks a key as newest and `popitem(last=False)` removes the oldest.",
+  "`collections.OrderedDict` remembers insertion order and can reorder in O(1). `move_to_end(key)` marks a key as newest and `popitem(last=False)` removes the oldest.",
   "A plain `dict` also keeps insertion order. `del d[key]` followed by `d[key] = value` moves a key to the end, and `next(iter(d))` is the oldest key.",
   "Check `key in self._entries` before reading, so a missing key returns None and changes nothing. Define `__len__` so `len(cache)` works."
 ]

@@ -1,5 +1,5 @@
 [
-  "Turn the road list into adjacency lists first: `Array.from({ length: n }, () => [])` gives every node its own empty array. (`new Array(n).fill([])` would share one array between all of them.)",
-  "JavaScript has no priority queue, so write a small binary min-heap over `[cost, node]` pairs: an array where the parent of index `i` is `(i - 1) >> 1`, with `push` sifting up and `pop` sifting down.",
+  "Build adjacency lists first. `Array.from({ length: n }, () => [])` gives every node its own empty array, while `new Array(n).fill([])` puts one shared array in every slot.",
+  "JavaScript has no priority queue, so write a small binary min-heap over `[cost, node]` pairs. In the backing array the parent of index `i` is `(i - 1) >> 1`. `push` sifts up and `pop` sifts down.",
   "Instead of a decrease-key operation, push a new pair whenever a node gets cheaper and skip popped pairs whose cost is above the node's best. Keep a `prev` array for the route and walk it back from `goal`."
 ]

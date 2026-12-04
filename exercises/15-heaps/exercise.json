@@ -7,7 +7,7 @@
   "summary": "Merge sorted log streams, keep a running median and pick the nearest drivers, each with a heap.",
   "hints": [
     "All three parts keep asking for the smallest or largest item of a set that keeps changing. A heap answers that in O(log n) per change.",
-    "Merge: the next entry overall is always the head of some stream. Keep just the stream heads in a min-heap ordered by (timestamp, stream index). After you pop one, push the next entry of that stream.",
+    "Merge: the next entry overall is always the head of some stream. Keep only the stream heads in a min-heap ordered by (timestamp, stream index). After you pop one, push the next entry of that stream.",
     "Median: keep the smaller half of the values in a max-heap and the larger half in a min-heap. After each record, move one value across if the sizes differ by more than one. The median sits on top.",
     "Nearest drivers: keep a max-heap of the best k seen so far, ordered by (distance, id). When it grows past k, pop the worst. Sort what is left at the end."
   ]

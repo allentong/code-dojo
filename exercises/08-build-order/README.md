@@ -2,7 +2,7 @@
 
 You get a list of tasks and a list of dependencies. A dependency `(a, b)` means `a` must run before `b`. Return an order that runs every task once and respects every dependency.
 
-Several orders can be valid, so the tests expect one specific order: whenever more than one task is ready (all its prerequisites have run), run the alphabetically smallest first.
+Several orders can be valid, so the tests expect one specific order. A task is ready once all its prerequisites have run. Whenever more than one task is ready, run the alphabetically smallest first.
 
 If some tasks can never run because of a cycle, return an error that lists every task that couldn't be scheduled, sorted alphabetically. That includes tasks that only wait on a cycle without being part of it.
 

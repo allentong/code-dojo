@@ -14,7 +14,7 @@ An API allows each user a fixed number of requests in any rolling window. Two wa
 | `"abba"` | 2 | `ab` or `ba` |
 | `""` | 0 | |
 
-Characters are compared exactly: `a` and `A` differ, and spaces and punctuation count. The tests use ASCII only. One test has 1,000,000 characters, so look at each character a constant number of times.
+Compare characters exactly. `a` and `A` differ, and spaces and punctuation count. The tests use ASCII only. One test has 1,000,000 characters, so look at each character a constant number of times.
 
 ## Busiest window
 
@@ -49,4 +49,4 @@ allow("grace", 1001)  -> true    users are independent
 
 Drop timestamps once they leave a user's window, so a check never looks at more than `limit` of them. A queue of allowed timestamps per user does this. The last test makes 300,000 calls across 20,000 users. One busy user in it gets 150,000 requests allowed over time, so keeping every timestamp forever is too slow.
 
-In Haskell the limiter is a persistent value: `allow` returns the decision and the updated limiter.
+In Haskell the limiter is a persistent value, and `allow` returns the decision along with the updated limiter.

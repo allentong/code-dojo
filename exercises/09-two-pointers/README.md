@@ -28,6 +28,6 @@ Do it in one merge-style pass, O(n + m). One test reconciles two lists of 1,000,
 | `[-5, -2, 0, 3, 7]` | 1 | 5 | |
 | `[3]` | 10 | 0 | one amount has no partner |
 
-Pairs are counted by index, so equal amounts at different indexes make different pairs. An amount is never paired with itself.
+Count pairs by index, so equal amounts at different indexes make different pairs. An amount is never paired with itself.
 
 Aim for O(n) with two pointers. One test has 200,000 amounts and more than 2^31 pairs, so return a 64-bit count.

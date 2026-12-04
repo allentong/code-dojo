@@ -1,5 +1,5 @@
 [
-  "`HashMap<String, Account>` with a small `#[derive(Default)] struct Account { balance: i64, outgoing: i64 }`. Check both accounts and the balance before you call `get_mut`: you can't hold two mutable borrows into the same map at once, so update the source, let that borrow end, then update the target.",
+  "`HashMap<String, Account>` with a small `#[derive(Default)] struct Account { balance: i64, outgoing: i64 }`. Check both accounts and the balance before you call `get_mut`. You can't hold two mutable borrows into the same map at once, so update the source, let that borrow end, then update the target.",
   "`std::collections::BinaryHeap` is a max-heap. Push `Reverse((due, seq, payment_id))` from `std::cmp` to pop the earliest payment first. Tuples compare field by field, so `seq` breaks ties between equal due times.",
   "To cancel, remove the id from a `HashMap` of pending payments and leave the heap entry where it is. When that entry reaches the top, `pending.remove(&id)` returns `None` and you skip it."
 ]

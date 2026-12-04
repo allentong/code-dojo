@@ -1,5 +1,5 @@
 [
   "`PriorityQueue` is a min-heap. A small `record Entry(long cost, int node)` with `Comparator.comparingLong(Entry::cost)` keeps it readable.",
   "`PriorityQueue` has no fast decrease-key, so add a new entry whenever a node gets cheaper and skip polled entries whose cost is above the node's best.",
-  "Sums can pass 2^31: keep costs in `long`. `Arrays.fill(cost, -1)` marks every node as not reached yet. For the route, walk a `prev` array back from `goal` into a list, then `Collections.reverse` it."
+  "Sums can pass 2^31, so keep costs in `long`. `Arrays.fill(cost, -1)` marks every node as not reached yet. For the route, walk a `prev` array back from `goal` into a list, then `Collections.reverse` it."
 ]

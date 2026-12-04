@@ -15,6 +15,6 @@ put(c, 3)     -> evicts b
 get(b)        -> missing
 ```
 
-Both operations should be O(1). In Haskell the cache is a persistent value, so O(log n) is fine, and `lookup` returns the updated cache along with the value because a read changes recency.
+Make both operations O(1). In Haskell the cache is a persistent value, so O(log n) is fine. Haskell's `lookup` returns the updated cache along with the value, because a read changes recency.
 
 The last test runs 200,000 operations against a 20,000-entry cache. Scanning a list on every call won't finish in time.

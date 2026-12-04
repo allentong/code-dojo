@@ -1,5 +1,5 @@
 [
   "`append` returns the grown slice, so a helper that adds events should take the slice and return it: `events = switchStack(events, open, s.Stack, s.Ts)`. Passing `nil` as the new stack ends everything that is open.",
-  "Count with a `map[string]int` keyed by `strings.Join(stack, \";\")`. Map iteration order is random, so collect the keys and `slices.Sort` them (byte order) before building the lines.",
+  "Count with a `map[string]int` keyed by `strings.Join(stack, \";\")`. Map iteration order is random, so collect the keys and sort them in byte order with `slices.Sort` before building the lines.",
   "For level 3, `slices.SortFunc` with `cmp.Compare(b.total, a.total)` first and `cmp.Compare(a.name, b.name)` as the tie-break. Use `int64` for totals, and `min(k, len(ranked))` before slicing."
 ]

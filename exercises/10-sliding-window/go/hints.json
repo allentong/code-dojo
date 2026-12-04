@@ -1,5 +1,5 @@
 [
   "`for _, r := range s` yields runes, but its index is a byte offset. Keep your own rune counter if you use indexes for lengths. A `map[rune]int` can remember where each rune was last seen.",
   "A slice works as a queue: `times = times[1:]` drops the front and `append` adds to the back. A `map[string][]int64` holds one per user. A slice header is a value, so store the changed slice back into the map.",
-  "`NewRateLimiter` must `make` the map: writing to a nil map panics."
+  "`NewRateLimiter` must `make` the map, because writing to a nil map panics."
 ]

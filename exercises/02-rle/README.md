@@ -14,6 +14,6 @@ Write two functions.
 `decode` reverses it: `"3a1b2c4d"` becomes `"aaabccdddd"` and `"10x"` becomes ten `x`s.
 
 - `encode` gets ASCII text with no digits. Spaces and punctuation are ordinary characters.
-- `decode` only gets valid encodings: every character has a count of 1 or more in front of it.
+- `decode` only gets valid encodings. Every character has a count of 1 or more in front of it.
 
 One test encodes and decodes 200,000 characters within 2 seconds (800,000 within half a second in Python), so build strings in linear time.

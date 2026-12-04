@@ -1,6 +1,6 @@
 # Courier on a city grid
 
-A delivery company models its city as a grid of blocks. Couriers need the shortest route between two points, the planning team wants to know how many separate zones the walls cut the city into, and dispatch wants to know how far each block is from the nearest courier. Write the three pieces.
+A delivery company models its city as a grid of blocks. Couriers need the shortest route between two points. Planning wants to know how many separate zones the walls cut the city into. Dispatch wants each block's distance to the nearest courier. Write the three pieces.
 
 ## The grid
 
@@ -20,7 +20,7 @@ S.#.
 ...E
 ```
 
-The route goes down two cells, then right three: 5 steps.
+The route goes down two cells, then right three, for 5 steps.
 
 ## Zones
 
@@ -47,4 +47,4 @@ C..#        0  1  2 -1
 
 ## Size limits
 
-Grids are at most 1,000 by 1,000. One test counts zones on a 600 by 600 grid with no walls. A recursive flood fill on it goes 360,000 calls deep and overflows the call stack in most languages, so use an explicit queue or stack. The large tests also have about 1,700 couriers: a separate search from each courier, or from each cell, is far too slow.
+Grids are at most 1,000 by 1,000. One test counts zones on a 600 by 600 grid with no walls. A recursive flood fill on it goes 360,000 calls deep and overflows the call stack in most languages, so use an explicit queue or stack. The large tests also have about 1,700 couriers, so a separate search from each courier, or from each cell, is far too slow.

@@ -39,7 +39,7 @@ Latencies are between 0 and 2,100,000,000. Each fits in a 32-bit int, but the su
 `kClosest(drivers, x, y, k)` gets drivers with an id and integer coordinates. Return the ids of the k drivers nearest to the pickup point `(x, y)`, nearest first.
 
 - Distance is the squared Euclidean distance `dx * dx + dy * dy`. There is no need for a square root.
-- Equal distances: the smaller id comes first.
+- On equal distances, the smaller id comes first.
 - If k is larger than the number of drivers, return all of them. k = 0 gives an empty list.
 - Ids are unique. Coordinates are within plus or minus 30,000,000, so a squared distance needs 64 bits.
 

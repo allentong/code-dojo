@@ -7,8 +7,8 @@
   "summary": "Build a key-field-value store level by level: scans, TTLs, then backup and restore.",
   "hints": [
     "Level 1: a map from key to a map from field to value. Every call names one record, so go straight to it.",
-    "Level 2: collect the record's fields, keep the ones whose name starts with the prefix, sort by field name, then format. A sorted map per record gives you the order for free.",
-    "Level 3: store an expiry time next to each value: ts + ttl, or 'never' for a plain set. A field is live while ts < expiry. Check it wherever you read a field (get, delete, scans, backup) instead of trying to remove fields at the moment they expire.",
-    "Level 4: a backup must be a deep copy, or later writes will change it. Store each TTL field's remaining lifetime (expiry minus backup time), and on restore set the expiry to restore time plus that lifetime."
+    "Level 2: collect the record's fields, keep the ones whose name starts with the prefix, sort by field name, then format. With a sorted map per record, the fields are already in order.",
+    "Level 3: store an expiry time next to each value. It is ts + ttl, or 'never' for a plain set. A field is live while ts < expiry. Check that in get, delete, the scans and backup instead of trying to remove fields at the moment they expire.",
+    "Level 4: a backup must be a deep copy, or later writes will change it. Store each TTL field's remaining lifetime, which is expiry minus backup time. On restore, set the expiry to restore time plus that lifetime."
   ]
 }

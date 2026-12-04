@@ -1,5 +1,5 @@
 [
-  "Turn the road list into adjacency lists first: `[[] for _ in range(n)]` gives every node its own list. (`[[]] * n` would share one list between all of them.)",
-  "`heapq` keeps a plain list as a min-heap. Push `(cost, node)` tuples: tuples compare by their first item, so `heappop` returns the cheapest entry.",
+  "Build adjacency lists first. `[[] for _ in range(n)]` gives every node its own list, while `[[]] * n` repeats one shared list n times.",
+  "`heapq` treats a plain list as a min-heap. Push `(cost, node)` tuples. Tuples compare by their first item, so `heappop` returns the cheapest entry.",
   "`heapq` has no decrease-key, so push a new tuple whenever a node gets cheaper and skip popped tuples whose cost is above the node's best. Keep a `prev` list for the route and walk it back from `goal`, then reverse."
 ]

@@ -1,5 +1,5 @@
 [
-  "The input is ASCII, so you can work with bytes: `s[i]` is a `byte`, and `'0' <= c && c <= '9'` tests for a digit.",
+  "The input is ASCII, so you can work with bytes. `s[i]` is a `byte`, and `'0' <= c && c <= '9'` tests for a digit.",
   "Build the output with a `strings.Builder` (`WriteByte`, `WriteString`, then `String()`). `out += ...` in a loop copies the whole string every time.",
-  "`strconv.Itoa(n)` writes a count as digits. When decoding, a digit byte `c` is worth `int(c - '0')`, and `for range n { b.WriteByte(c) }` writes a byte n times (Go 1.22+)."
+  "`strconv.Itoa(n)` formats a count as decimal digits. When decoding, a digit byte `c` is worth `int(c - '0')`, and `for range n { b.WriteByte(c) }` writes a byte n times (Go 1.22+)."
 ]

@@ -1,6 +1,6 @@
 [
-  "`strings.Split(text, \"\\n\")` gives the lines; the index plus 1 is the line number. `strings.TrimSpace` also strips the `\\r` of Windows line endings.",
+  "`strings.Split(text, \"\\n\")` gives the lines, and the index plus 1 is the line number. `strings.TrimSpace` also strips the `\\r` of Windows line endings.",
   "`key, value, found := strings.Cut(line, \"=\")` splits at the first `=` and tells you whether there was one.",
-  "Return errors as pointers, `return nil, &ParseError{Line: n, Kind: EmptyKey}`, because `Error()` has a pointer receiver. On success return a literal `nil`: a nil `*ParseError` inside an `error` interface is not equal to `nil`.",
+  "Return errors as pointers, `return nil, &ParseError{Line: n, Kind: EmptyKey}`, because `Error()` has a pointer receiver. On success return a literal `nil`. A nil `*ParseError` stored in an `error` interface is not equal to `nil`.",
   "In `Error()`, `switch e.Kind` and build each message with `fmt.Sprintf`. Callers get the details back with `var pe *ParseError; errors.As(err, &pe)`, which also looks through errors wrapped with `fmt.Errorf(\"...: %w\", err)`."
 ]

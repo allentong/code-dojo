@@ -1,5 +1,5 @@
 [
-  "Go has no `while`: `for lo < hi { ... }` is the loop you want.",
+  "Go has no `while`. Write the loop as `for lo < hi { ... }`.",
   "Compute the midpoint as `lo + (hi-lo)/2`. Integer division in Go truncates, so `mid` is always in `[lo, hi)` while `lo < hi`.",
   "Once yours passes, compare it with the standard library: `sort.Search(len(xs), func(i int) bool { return xs[i] >= target })` and `slices.BinarySearch(xs, target)` both compute a lower bound."
 ]

@@ -1,6 +1,6 @@
 # Binary trees
 
-Comment threads, org charts and category menus are all trees, and the same five questions about them come up again and again. Write each one as a single pass over the tree.
+Comment threads and org charts are trees. Answer five standard questions about a binary tree, each in a single pass.
 
 A node holds an integer value and an optional left and right child. The empty tree is `null` (`None`, `nil`, `Leaf`). Values in a tree are unique.
 
@@ -30,7 +30,7 @@ The tests write trees in level order, with `null` for a missing child. `[3, 9, 2
 | `lowestCommonAncestor(15, 7)` | `20` |
 | `lowestCommonAncestor(9, 7)` | `3` |
 | `lowestCommonAncestor(20, 7)` | `20` |
-| `isValidBst` | `false`: 9 is in the left subtree of 3 |
+| `isValidBst` | `false`, because 9 is in the left subtree of 3 |
 
 Checking only a node's direct children isn't enough for `isValidBst`. In `[5, 1, 6, null, null, 3, 7]`, 3 is a fine left child of 6 but sits in the right subtree of 5, so the tree is not a BST. Values can be the smallest and largest 32-bit integers, and a tree holding them can still be valid.
 

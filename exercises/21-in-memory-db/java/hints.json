@@ -1,5 +1,5 @@
 [
   "`Map<String, TreeMap<String, Field>>` with a small `record Field(String value, long expiresAt)` covers the first three levels. A `TreeMap` iterates in key order, so the scans come out sorted. `Long.MAX_VALUE` works as \"never expires\".",
   "`computeIfAbsent(key, k -> new TreeMap<>())` creates a record on its first `set`. `Optional.ofNullable(...)` and `Optional.empty()` build the result of `get`.",
-  "A backup must copy every inner `TreeMap`, not just the outer map. Keep backups in a `TreeMap<Long, ...>`: `floorEntry(backupTs)` returns the latest one at or before that time."
+  "A backup must copy every inner `TreeMap` as well as the outer map. Keep backups in a `TreeMap<Long, ...>`, where `floorEntry(backupTs)` returns the latest one at or before that time."
 ]

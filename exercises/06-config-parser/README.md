@@ -12,7 +12,7 @@ Lines are separated by `\n` and numbered from 1. For each line:
    - the key is empty: **empty key**
    - the key already appeared on an earlier line: **duplicate key** (report which key)
 
-Each language models the error its own way: an enum in Rust, a typed error in Go, a sum type in Haskell, a checked exception in Java, a discriminated union in TypeScript. The starter shows the shape the tests expect. Error messages look like this:
+Each language models the error its own way: an enum in Rust, a typed error in Go, a sum type in Haskell, a checked exception in Java, a `ValueError` subclass in Python, a discriminated union in TypeScript. The starter shows the shape the tests expect. Error messages look like this:
 
 ```
 line 3: missing '='

@@ -1,5 +1,5 @@
 [
   "`Reconciliation` is a record, so its `equals` compares both lists. Fill two `ArrayList<Integer>`s and pass them to the constructor.",
-  "The inputs are `int[]` and `long[]`, so `==` and `<` compare values. Boxed `Integer`s are different: two equal ones aren't always `==`.",
+  "The inputs are `int[]` and `long[]`, so `==` and `<` compare values. Boxed `Integer`s are different. Two equal ones aren't always `==`.",
   "The pair count can pass 2^31. Keep it in a `long`; `count += hi - lo` widens the `int` gap for you."
 ]

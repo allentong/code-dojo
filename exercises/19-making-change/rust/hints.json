@@ -1,5 +1,5 @@
 [
   "A `Vec<Option<i32>>` table says \"unreachable\" with `None`. An iterator chain with `filter_map` and `.min()` then picks the best last coin, and `.map(|c| c + 1)` keeps `None` as `None`.",
   "Amounts are `usize`, so `a - coin` panics in debug builds when `coin > a`. Check `coin <= a` first, or start the inner loop at `coin`.",
-  "`ways_to_pay` needs `i64`: the counts pass 2^31 long before amount 10,000."
+  "`ways_to_pay` needs `i64`, because the counts pass 2^31 long before amount 10,000."
 ]

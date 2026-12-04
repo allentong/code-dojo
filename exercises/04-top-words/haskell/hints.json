@@ -1,5 +1,5 @@
 [
   "`Map.fromListWith (+) [(w, 1) | w <- ws]` from `Data.Map.Strict` counts every word in one pass.",
-  "A tokenizing shortcut: `map` each ASCII letter to lowercase and everything else to a space, then call `words`. `isAsciiUpper` and `isAsciiLower` from `Data.Char` test for ASCII letters (`isAlpha` also accepts letters like `é`).",
+  "To tokenize, `map` each ASCII letter to lowercase and everything else to a space, then call `words`. `isAsciiUpper` and `isAsciiLower` from `Data.Char` test for ASCII letters. Avoid `isAlpha`, which also accepts letters like `é`.",
   "`sortOn (\\(w, n) -> (Down n, w))` sorts by count descending, then word ascending. `Down` lives in `Data.Ord`. Finish with `take k`."
 ]

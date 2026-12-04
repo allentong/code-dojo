@@ -1,6 +1,6 @@
 [
   "Keep two maps keyed by task: `Map<String, List<String>>` for the tasks that wait on it and `Map<String, Integer>` for how many prerequisites it still waits on.",
   "`counts.merge(task, -1, Integer::sum)` decrements and returns the new count, so you can test it for zero in the same expression.",
-  "`PriorityQueue<String>` is a min-heap in natural (alphabetical) order: `poll()` always hands you the smallest ready task.",
+  "`PriorityQueue<String>` is a min-heap in natural order, which is alphabetical for strings. `poll()` always hands you the smallest ready task.",
   "`CycleException` is checked, so `buildOrder` declares `throws CycleException`. Build the blocked list with a stream: `filter` on a remaining count above zero, `map(Map.Entry::getKey)`, `sorted()`, `toList()`."
 ]

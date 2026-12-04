@@ -1,5 +1,5 @@
 [
-  "Collect each string into a `Vec<char>` first: `&str` can't be indexed by position. Two `Vec<usize>` rows and `std::mem::swap(&mut prev, &mut cur)` avoid allocating a new row per character.",
+  "Collect each string into a `Vec<char>` first, since `&str` can't be indexed by position. Two `Vec<usize>` rows and `std::mem::swap(&mut prev, &mut cur)` avoid allocating a new row per character.",
   "`vec![vec![0usize; m + 1]; n + 1]` builds the LCS table. Loop with `for i in (0..n).rev()` to fill it from the bottom right.",
   "`format!(\"- {}\", line)` builds an output line. After the main loop, `a[i..]` and `b[j..]` are what's left to emit."
 ]

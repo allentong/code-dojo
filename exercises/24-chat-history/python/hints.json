@@ -1,5 +1,5 @@
 [
   "Keep a `dict[int, Message]` of live messages and a `dict[str, list[int]]` of ids per channel. Ids only grow, so `append` keeps each list sorted. A removed id can stay in the list if history skips ids that are no longer in the dict.",
-  "`bisect_left(ids, before)` is where a before page ends (exclusive), and `bisect_right(ids, after)` is where an after page starts. Walk from there and stop as soon as the page is full; slicing or filtering the whole list on every call is too slow.",
-  "`Message` is frozen, so `edit` stores `dataclasses.replace(message, text=text, edited=True)`. For mentions, a regex with a negative lookahead, `@name(?![A-Za-z0-9_])`, finds a whole-token mention anywhere in the text (use `re.escape` on the name)."
+  "`bisect_left(ids, before)` is the exclusive end of a before page, and `bisect_right(ids, after)` is where an after page starts. Walk from there and stop as soon as the page is full; slicing or filtering the whole list on every call is too slow.",
+  "`Message` is frozen, so `edit` stores `dataclasses.replace(message, text=text, edited=True)`. For mentions, a regex with a negative lookahead, `@name(?![A-Za-z0-9_])`, finds a whole-token mention anywhere in the text. Pass the name through `re.escape` first."
 ]

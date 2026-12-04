@@ -1,5 +1,5 @@
 [
   "Keep a `Map<number, Message>` of live messages and a `Map<string, number[]>` of ids per channel. Ids only grow, so `push` keeps each array sorted. A removed id can stay in the array if history skips ids that are no longer in the map.",
   "Write one `lowerBound(ids, x)` helper that returns the first index whose id is >= x. A before page starts at `lowerBound(ids, before) - 1` and walks down; an after page starts at `lowerBound(ids, after + 1)` and walks up.",
-  "The tests compare messages with deep equality, so return plain objects with exactly the five fields, not class instances. If `edit` stores a new object (`{ ...message, text, edited: true }`) instead of mutating, a message you returned earlier never changes under the caller."
+  "The tests compare messages with deep equality, so return plain objects with exactly the five fields, not class instances. If `edit` stores a new object such as `{ ...message, text, edited: true }` instead of mutating the old one, a message you returned earlier never changes under the caller."
 ]

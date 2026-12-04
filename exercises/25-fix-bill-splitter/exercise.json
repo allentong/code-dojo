@@ -7,8 +7,8 @@
   "summary": "A bill splitter that looks right and passes the easy cases. Find and fix its bugs.",
   "starterMayPass": true,
   "hints": [
-    "Run the tests first and read the failures closely. Compare the expected and actual shares: which share got an extra cent, and which one should have?",
-    "If a share is off by one cent even when the split comes out exact, look at how each share is computed. 0.29 * 100 is not 29 in floating point.",
+    "Run the tests first and read the failures closely. Compare the expected and actual shares. Which share got an extra cent, and which one should have?",
+    "If a share is off by one cent even when the split comes out exact, look at how the code computes each share. 0.29 * 100 is not 29 in floating point.",
     "When the shares are right but the extra cents land in the wrong places, follow the leftover cents from the sort to the line that adds them. Check both what it sorts by and which index it adds to.",
     "Negative totals and small amounts are their own cases. Work through split(-100, [1, 1, 1]) and formatCents(5) by hand and compare each line of the code with what you did."
   ]

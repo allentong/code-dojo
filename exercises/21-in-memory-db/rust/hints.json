@@ -1,5 +1,5 @@
 [
-  "`HashMap<String, BTreeMap<String, Field>>` finds a record in O(1) and keeps its fields sorted, so the scans need no extra sort. `Option<i64>` is a natural expiry: `None` never expires.",
+  "`HashMap<String, BTreeMap<String, Field>>` finds a record in O(1) and keeps its fields sorted, so the scans need no extra sort. `Option<i64>` fits the expiry, with `None` for a field that never expires.",
   "`get` and the scans take `&self`, so check expiry while you read rather than deleting there. `get` can return `Option<&str>` borrowed from the map: `self.records.get(key)?.get(field)` and then `.filter(...)` and `.map(|f| f.value.as_str())`.",
   "For backups, `#[derive(Clone)]` on your field struct lets you copy a whole map with `.clone()`. A `BTreeMap<i64, Snapshot>` of backups answers \"latest at or before t\" with `range(..=t).next_back()`."
 ]

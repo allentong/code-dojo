@@ -1,5 +1,5 @@
 [
   "A lazy `Data.Array` can refer to itself: `table = listArray (0, n) [f a | a <- [0 .. n]]`, where `f` reads `table ! (a - c)`. Each entry is computed once, on first use. `Maybe Int` entries say \"unreachable\" with `Nothing`.",
-  "For `bestSchedule`, fold with `foldl'` over a pair of running totals. `foldl'` only forces the pair itself, so add bang patterns (`step (!best, !before) x = ...`) or 1,000,000 slots pile up unevaluated additions.",
+  "For `bestSchedule`, fold with `foldl'` over a pair of running totals. `foldl'` only forces the outer pair, not the totals inside it. Add bang patterns, as in `step (!best, !before) x = ...`, or 1,000,000 slots pile up unevaluated additions.",
   "`Int` is 64-bit in GHC, so the large counts and totals fit without `Integer`."
 ]
