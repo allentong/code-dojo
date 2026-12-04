@@ -30,7 +30,7 @@ npm start
 Or with Bun:
 
 ```sh
-bun install --production
+bun install --production --frozen-lockfile
 bun run start:bun
 ```
 

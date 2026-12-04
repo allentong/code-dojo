@@ -1,5 +1,2 @@
 node_modules
 *.zip
-# package-lock.json pins versions; bun install reads it when bun.lock is absent.
-bun.lock
-bun.lockb
