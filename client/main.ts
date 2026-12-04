@@ -225,6 +225,7 @@ async function openExercise(id: string, requested?: LangId): Promise<void> {
   const lang = preferred ?? ex.languages[0];
   if (!lang) return;
   const changedExercise = current?.ex.id !== id;
+  editorStale = false;
   if (current) store.flush();
   current = { ex, lang };
   if (changedExercise) leftTab = "prompt";
@@ -606,7 +607,9 @@ async function runTests(): Promise<void> {
     });
     if (current?.ex.id === ex.id && current.lang === lang) renderResults(r, firstSolve);
   } catch (e) {
-    byId("results").replaceChildren(h("div", { class: "banner bad" }, h("b", null, "Couldn't reach the server. "), String(e)));
+    if (current?.ex.id === ex.id && current.lang === lang) {
+      byId("results").replaceChildren(h("div", { class: "banner bad" }, h("b", null, "Couldn't reach the server. "), String(e)));
+    }
   } finally {
     running = false;
     renderEditorBar();
@@ -663,6 +666,7 @@ function renderProgress(): void {
       if (!file) return;
       try {
         store.importJson(await file.text());
+        progressReplaced();
         renderProgress();
         renderSidebar();
         renderTopStats();
@@ -728,7 +732,8 @@ function renderProgress(): void {
             const blob = new Blob([store.exportJson()], { type: "application/json" });
             const a = h("a", { href: URL.createObjectURL(blob), download: `code-dojo-progress-${new Date().toISOString().slice(0, 10)}.json` });
             a.click();
-            URL.revokeObjectURL(a.href);
+            // Revoking right away can cancel the download in some browsers.
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
           },
         },
         "Export progress",
@@ -742,8 +747,7 @@ function renderProgress(): void {
           onclick: () => {
             if (!confirm("Delete all progress and saved code? This can't be undone.")) return;
             store.resetAll();
-            details.clear();
-            lastResults.clear();
+            progressReplaced();
             renderProgress();
             renderSidebar();
             renderTopStats();
@@ -830,6 +834,15 @@ function showView(next: typeof view): void {
   for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-nav]")) a.classList.toggle("active", a.dataset.nav === next);
 }
 
+// After a reset or import the open editor holds code the store no longer has.
+// Reopen the exercise from the store next time it's shown, instead of letting a keystroke save the old code back.
+let editorStale = false;
+
+function progressReplaced(): void {
+  lastResults.clear();
+  editorStale = true;
+}
+
 async function route(): Promise<void> {
   const [, kind, id, lang] = location.hash.split("/");
   if (kind === "progress") {
@@ -850,7 +863,7 @@ async function route(): Promise<void> {
   const target = exercises.find((e) => e.id === id) ?? (current ? current.ex : exercises[0]);
   if (!target) return;
   const wanted = LANGS.find((l) => l === lang);
-  if (current && current.ex.id === target.id && (!wanted || wanted === current.lang)) {
+  if (current && !editorStale && current.ex.id === target.id && (!wanted || wanted === current.lang)) {
     history.replaceState(null, "", `#/ex/${current.ex.id}/${current.lang}`);
     renderSidebar();
     return;

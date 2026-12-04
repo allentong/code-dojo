@@ -38,7 +38,7 @@ function unescape(s: string): string {
   return s.replace(/\\([\\tnr])/g, (_, c: string) => ({ "\\": "\\", t: "\t", n: "\n", r: "\r" })[c] ?? c);
 }
 
-function parseProtocol(stdout: string) {
+export function parseProtocol(stdout: string) {
   const tests: TestResult[] = [];
   const loose: string[] = [];
   let planned = 0;
@@ -46,8 +46,14 @@ function parseProtocol(stdout: string) {
   let current: { name: string; output: string[] } | null = null;
   const lines = stdout.split("\n");
   if (lines.at(-1) === "") lines.pop();
-  for (const line of lines) {
-    if (!line.startsWith(MARK)) {
+  for (let line of lines) {
+    // Output printed without a trailing newline puts the next marker mid-line: split it off.
+    const at = line.indexOf(MARK);
+    if (at > 0) {
+      (current ? current.output : loose).push(line.slice(0, at));
+      line = line.slice(at);
+    }
+    if (at < 0) {
       (current ? current.output : loose).push(line);
       continue;
     }
@@ -120,7 +126,7 @@ export async function runSubmission(exerciseId: string, langId: LangId, code: st
       if (c.timedOut) compile.output += `\n(compiler stopped after ${COMPILE_TIMEOUT_MS / 1000}s)`;
       if (!compile.ok) return { ...empty, status: "compile-error", compile };
 
-      const r = await runProcess(lang.run.cmd, lang.run.args, { cwd: dir, timeoutMs: RUN_TIMEOUT_MS });
+      const r = await runProcess(lang.run.cmd, lang.run.args, { cwd: dir, timeoutMs: RUN_TIMEOUT_MS, keepMarker: MARK });
       const parsed = parseProtocol(r.stdout);
       const result: RunResult = {
         status: "failed",

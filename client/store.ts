@@ -118,7 +118,10 @@ export function exportJson(): string {
 
 export function importJson(text: string): void {
   const parsed = JSON.parse(text) as Saved;
-  if (parsed.version !== 1 || typeof parsed.attempts !== "object") throw new Error("Not a Code Dojo progress file.");
+  const attempts: unknown = parsed?.attempts;
+  if (parsed?.version !== 1 || typeof attempts !== "object" || attempts === null || Array.isArray(attempts)) {
+    throw new Error("Not a Code Dojo progress file.");
+  }
   if (parsed.lastLang && !LANGS.includes(parsed.lastLang)) delete parsed.lastLang;
   state = parsed;
   flush();

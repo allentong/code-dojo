@@ -40,19 +40,31 @@ function send(res: ServerResponse, status: number, body: unknown): void {
   res.end(text);
 }
 
+class BadRequest extends Error {}
+
 async function readBody(req: IncomingMessage): Promise<unknown> {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of req) {
     size += (chunk as Buffer).length;
-    if (size > MAX_BODY) throw new Error("body too large");
+    if (size > MAX_BODY) throw new BadRequest("body too large");
     chunks.push(chunk as Buffer);
   }
-  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    throw new BadRequest("body is not valid JSON");
+  }
 }
 
 async function serveStatic(pathname: string, res: ServerResponse): Promise<void> {
-  const rel = pathname === "/" ? "index.html" : decodeURIComponent(pathname).replace(/^\/+/, "");
+  let rel: string;
+  try {
+    rel = pathname === "/" ? "index.html" : decodeURIComponent(pathname).replace(/^\/+/, "");
+  } catch {
+    res.writeHead(404).end();
+    return;
+  }
   const file = path.resolve(PUBLIC_DIR, rel);
   if (!file.startsWith(PUBLIC_DIR + path.sep)) {
     res.writeHead(404).end();
@@ -95,8 +107,8 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   }
   if (req.method === "POST" && parts[1] === "run" && parts.length === 2) {
     if (!sameOriginWrite(req)) return send(res, 403, { error: "cross-origin request refused" });
-    const body = (await readBody(req)) as { exercise?: unknown; lang?: unknown; code?: unknown };
-    if (typeof body.exercise !== "string" || !isLangId(body.lang) || typeof body.code !== "string") {
+    const body = (await readBody(req)) as { exercise?: unknown; lang?: unknown; code?: unknown } | null;
+    if (typeof body !== "object" || body === null || typeof body.exercise !== "string" || !isLangId(body.lang) || typeof body.code !== "string") {
       return send(res, 400, { error: "expected { exercise, lang, code }" });
     }
     return send(res, 200, await runSubmission(body.exercise, body.lang, body.code));
@@ -106,6 +118,10 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 
 const server = createServer((req, res) => {
   handle(req, res).catch((err: unknown) => {
+    if (err instanceof BadRequest) {
+      if (!res.headersSent) send(res, 400, { error: err.message });
+      return;
+    }
     console.error(err);
     if (!res.headersSent) send(res, 500, { error: String(err) });
   });

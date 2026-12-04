@@ -2,14 +2,18 @@
   "name": "code-dojo",
   "version": "1.0.0",
   "private": true,
-  "description": "Local practice site for writing Rust, TypeScript, Go, Haskell and Java by hand",
+  "description": "Local practice site for writing TypeScript, Python, Rust, Go, Haskell and Java by hand",
   "type": "module",
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
     "start": "node server/main.ts",
+    "start:bun": "bun server/main.ts",
     "selftest": "node scripts/selftest.ts",
+    "selftest:bun": "bun scripts/selftest.ts",
+    "test": "node --test server/*.test.ts",
+    "test:bun": "bun test server",
     "build": "node scripts/build-client.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p client/tsconfig.json"
   },

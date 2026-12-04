@@ -103,17 +103,86 @@ func dojoPanicSite() string {
 	}
 }
 
+// dojoDeepEqual is reflect.DeepEqual, except a nil slice or map equals an empty one at any depth,
+// so a solution isn't failed for returning []int{} where the test wrote nil, or the reverse.
 func dojoDeepEqual(a, b any) bool {
-	va, vb := reflect.ValueOf(a), reflect.ValueOf(b)
-	if va.IsValid() && vb.IsValid() && va.Type() == vb.Type() {
-		switch va.Kind() {
-		case reflect.Slice, reflect.Map:
-			if va.Len() == 0 && vb.Len() == 0 {
+	return dojoEqual(reflect.ValueOf(a), reflect.ValueOf(b), map[dojoVisit]bool{})
+}
+
+type dojoVisit struct {
+	a, b uintptr
+	t    reflect.Type
+}
+
+func dojoEqual(a, b reflect.Value, seen map[dojoVisit]bool) bool {
+	if !a.IsValid() || !b.IsValid() {
+		return a.IsValid() == b.IsValid()
+	}
+	if a.Type() != b.Type() {
+		return false
+	}
+	// Cyclic structures: assume equal on a revisit, as reflect.DeepEqual does.
+	switch a.Kind() {
+	case reflect.Pointer, reflect.Map:
+		if a.Pointer() != 0 && b.Pointer() != 0 {
+			v := dojoVisit{a.Pointer(), b.Pointer(), a.Type()}
+			if seen[v] {
 				return true
 			}
+			seen[v] = true
 		}
 	}
-	return reflect.DeepEqual(a, b)
+	switch a.Kind() {
+	case reflect.Slice, reflect.Array:
+		if a.Len() != b.Len() {
+			return false
+		}
+		for i := 0; i < a.Len(); i++ {
+			if !dojoEqual(a.Index(i), b.Index(i), seen) {
+				return false
+			}
+		}
+		return true
+	case reflect.Map:
+		if a.Len() != b.Len() {
+			return false
+		}
+		for it := a.MapRange(); it.Next(); {
+			bv := b.MapIndex(it.Key())
+			if !bv.IsValid() || !dojoEqual(it.Value(), bv, seen) {
+				return false
+			}
+		}
+		return true
+	case reflect.Struct:
+		for i := 0; i < a.NumField(); i++ {
+			if !dojoEqual(a.Field(i), b.Field(i), seen) {
+				return false
+			}
+		}
+		return true
+	case reflect.Pointer, reflect.Interface:
+		if a.IsNil() || b.IsNil() {
+			return a.IsNil() == b.IsNil()
+		}
+		return dojoEqual(a.Elem(), b.Elem(), seen)
+	case reflect.Bool:
+		return a.Bool() == b.Bool()
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		return a.Int() == b.Int()
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
+		return a.Uint() == b.Uint()
+	case reflect.Float32, reflect.Float64:
+		return a.Float() == b.Float()
+	case reflect.Complex64, reflect.Complex128:
+		return a.Complex() == b.Complex()
+	case reflect.String:
+		return a.String() == b.String()
+	case reflect.Func:
+		return a.IsNil() && b.IsNil()
+	default: // Chan, UnsafePointer
+		return a.Pointer() == b.Pointer()
+	}
 }
 
 func dojoEmit(parts ...string) {
