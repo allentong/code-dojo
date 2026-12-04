@@ -1,0 +1,5 @@
+[
+  "`PriorityQueue` is a min-heap. `new PriorityQueue<>(Comparator.reverseOrder())` gives a max-heap.",
+  "Build orderings with `Comparator.comparingLong(...).thenComparingInt(...)` or `.thenComparing(...)`, and flip one with `.reversed()`. A small private record for heap items keeps the code readable.",
+  "`int` arithmetic overflows silently. Cast to `long` before you subtract and square coordinates, and before you add the two middle latencies."
+]

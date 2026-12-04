@@ -1,0 +1,5 @@
+[
+  "`heapq` turns a plain list into a min-heap: `heapify(ready)` once, then `heappop` gives the smallest ready task and `heappush` adds a newly ready one. Strings compare alphabetically.",
+  "Two dicts do the bookkeeping: task -> tasks waiting on it, and task -> number of prerequisites still unmet. `dict.fromkeys(tasks, 0)` starts every count at 0.",
+  "Signal the cycle with `raise CycleError(sorted(...))` rather than returning a special value. The leftover tasks are the ones whose count never reached 0."
+]

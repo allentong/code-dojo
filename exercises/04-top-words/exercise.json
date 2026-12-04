@@ -1,0 +1,14 @@
+{
+  "title": "Top words",
+  "track": "core",
+  "difficulty": 2,
+  "minutes": 25,
+  "skills": ["hash maps", "custom sort order", "tokenizing"],
+  "summary": "Count words and return the k most frequent, ties broken alphabetically.",
+  "hints": [
+    "Split the work in two: count every word into a map, then sort the (word, count) pairs.",
+    "To tokenize, walk the text and collect letters into the current word. Any non-letter ends the word (if there is one).",
+    "Sort by count descending, then by word ascending. Most languages let you compare by one key and fall back to a second one.",
+    "Take the first k after sorting. A heap of size k is faster for huge inputs, but sorting is fine here."
+  ]
+}

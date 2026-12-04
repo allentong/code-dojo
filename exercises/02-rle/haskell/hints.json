@@ -1,0 +1,5 @@
+[
+  "`Data.List.group` splits a string into runs: `group \"aab\" == [\"aa\", \"b\"]`. `Data.List.NonEmpty.group` does the same but returns non-empty runs, so `NE.head` is safe.",
+  "`concatMap` builds the output from one small string per run, and laziness keeps it linear: no explicit string builder needed.",
+  "For `decode`, `span isDigit` splits off the count. Match `(count@(_ : _), c : rest)` so an empty count can't slip through, then return `replicate (read count) c ++ decode rest`."
+]

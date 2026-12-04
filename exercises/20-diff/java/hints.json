@@ -1,0 +1,5 @@
+[
+  "Two `int[]` rows are enough for the edit distance. Swap the references at the end of each row instead of copying the array.",
+  "`new int[n + 1][m + 1]` gives a zero-filled LCS table, so the extra last row and column are already 0. Compare lines with `equals`, never `==`.",
+  "Build the result in an `ArrayList<String>`. The tests compare it with `List.of(...)`, and `List.equals` only looks at the elements."
+]

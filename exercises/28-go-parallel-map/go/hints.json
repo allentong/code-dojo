@@ -1,0 +1,6 @@
+[
+  "Start with `ctx, cancel := context.WithCancel(ctx)` and `defer cancel()`, and pass that `ctx` to every `fn` call. Calling `cancel()` then reaches all of them.",
+  "A classic shape: start `min(workers, len(inputs))` goroutines that each `for i := range jobs` over an unbuffered `jobs chan int`, send the indexes from the calling goroutine, then `close(jobs)` so the workers' loops end. Pair it with a `sync.WaitGroup`.",
+  "Send with `select { case jobs <- i: case <-ctx.Done(): }` so feeding stops on cancellation. `select` picks randomly when both are ready, so a worker should also check `ctx.Err() != nil` before calling `fn`.",
+  "Record the first error inside `errOnce.Do(func() { firstErr = err; cancel() })`. Read `firstErr` only after `wg.Wait()`: the WaitGroup is what makes the workers' writes (to it and to the results slice) visible."
+]

@@ -1,0 +1,15 @@
+{
+  "title": "Bounded parallel map",
+  "track": "idioms",
+  "difficulty": 3,
+  "minutes": 45,
+  "skills": ["goroutines", "channels", "context cancellation", "sync.WaitGroup", "generics"],
+  "summary": "Apply a function to every input with at most N goroutines, cancelling on the first error.",
+  "hints": [
+    "Write results into a pre-sized slice by index (out[i] = r). Each index is written by one goroutine, so no lock is needed for the slice.",
+    "Derive ctx, cancel := context.WithCancel(parent) and defer cancel(). Pass this ctx to fn, so cancelling it reaches every running call.",
+    "Bound concurrency with a buffered channel used as a semaphore, or start exactly `workers` goroutines that read indexes from a jobs channel.",
+    "Record only the first error, with sync.Once or a mutex, and call cancel() right after.",
+    "Wait for every goroutine (sync.WaitGroup) before returning. Then check: first error, else parent ctx.Err(), else the results."
+  ]
+}

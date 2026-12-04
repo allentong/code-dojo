@@ -1,0 +1,5 @@
+[
+  "`enumerate(text.split(\"\\n\"), start=1)` gives 1-based line numbers. `str.strip()` also removes the `\\r` of CRLF input.",
+  "`content.partition(\"=\")` splits at the first `=` and returns `(key, sep, value)`. `sep` is the empty string when there is no `=`, so no index arithmetic is needed.",
+  "Raise the error with `raise ConfigError(ErrorKind.EMPTY_KEY, line)`. In `__str__`, compare enum members with `is` (or use `match self.kind:` on Python 3.10+) and build the text with an f-string."
+]

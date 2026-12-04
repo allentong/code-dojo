@@ -1,0 +1,5 @@
+[
+  "Store a `Vec<i64>` of `n + 1` prefix sums in the struct, starting with 0. `net` subtracts two entries.",
+  "`HashMap<i64, u64>`: `*counts.entry(prefix).or_insert(0) += 1` increments, and `counts.get(&(prefix - k)).copied().unwrap_or(0)` reads a missing key as 0. `HashMap::from([(0, 1)])` seeds the empty prefix.",
+  "For the first index, `*first_seen.entry(prefix).or_insert(i + 1)` stores the index only when the prefix is new and returns the stored one either way."
+]

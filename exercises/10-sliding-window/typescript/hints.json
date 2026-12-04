@@ -1,0 +1,5 @@
+[
+  "`for (const ch of s)` walks code points, and a `Map<string, number>` can remember where each one was last seen. Count the index yourself: `s[i]` indexes UTF-16 units, not code points.",
+  "There's no built-in queue, and `array.shift()` is O(n). Keep an array plus a `head` index, and drop the used-up prefix now and then, for example when `head` passes half the length.",
+  "Keep the per-user queues in a `Map<string, ...>` field. Private fields (`#users`) keep the state out of reach."
+]

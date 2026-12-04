@@ -1,0 +1,21 @@
+// Splits `totalCents` in proportion to `weights` with the largest remainder method.
+export function split(totalCents: number, weights: number[]): number[] {
+  const weightSum = weights.reduce((sum, w) => sum + w, 0);
+  if (weightSum === 0) throw new Error("split needs at least one positive weight");
+  const shares = weights.map((w) => Math.floor(totalCents * (w / weightSum)));
+  const remainders = weights.map((w) => (totalCents * w) % weightSum);
+  const leftover = totalCents - shares.reduce((sum, share) => sum + share, 0);
+  const order = weights.map((_, i) => i).sort((a, b) => remainders[b] - remainders[a] || b - a);
+  for (let i = 0; i < leftover; i++) shares[i] += 1;
+  return shares;
+}
+
+// Formats cents as dollars: 1234567 -> "$12,345.67", -5 -> "-$0.05".
+export function formatCents(cents: number): string {
+  const sign = cents < 0 ? "-" : "";
+  const abs = Math.abs(cents);
+  const dollars = String(Math.floor(abs / 100));
+  const groups: string[] = [];
+  for (let end = dollars.length; end > 0; end -= 3) groups.unshift(dollars.slice(Math.max(0, end - 3), end));
+  return `${sign}$${groups.join(",")}.${abs % 100}`;
+}

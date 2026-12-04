@@ -1,0 +1,5 @@
+[
+  "`math.floor(a * (b / c))` divides in floating point first, and `100 * 0.29` comes out as 28.999... Python integers never overflow, so `a * b // c` and `a * b % c` are exact.",
+  "Read the `key=` passed to `sorted` slowly: negating a number reverses its order, so ask which part of the key should be reversed. Then check what the loop that hands out cents indexes with. For negative totals, split `abs(total_cents)` and negate the shares at the end.",
+  "In an f-string, `{rest:02d}` pads to two digits, and `{dollars:,}` adds the commas."
+]

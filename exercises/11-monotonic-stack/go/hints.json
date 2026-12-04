@@ -1,0 +1,5 @@
+[
+  "A slice is the stack: `append` to push, `s[len(s)-1]` to peek and `s = s[:len(s)-1]` to pop. Store indexes so you can work out distances.",
+  "For the deque, `d = d[1:]` pops the front in O(1). Later `append` calls reuse or grow the backing array, so the cost stays amortized O(1).",
+  "`int` is 64-bit on the platforms Go targets here, but the signature returns `int64`: convert before multiplying, `int64(height) * int64(width)`."
+]

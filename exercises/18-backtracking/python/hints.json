@@ -1,0 +1,5 @@
+[
+  "Backtracking with one shared list: `append` a choice, recurse, then `pop` it. When you record a result, store a copy (`bundle.copy()` or `bundle[:]`), or every result ends up as the same emptied list.",
+  "`sorted(items)` returns a new list and leaves the caller's alone; `items.sort()` would reorder their list. Python compares lists element by element, so `sorted` on a list of lists also gives lexicographic order.",
+  "`text.startswith(word, start)` checks a word at a position without slicing. A list of booleans, one per start position, marking the positions that led nowhere is all the memo `split_phrase` needs."
+]

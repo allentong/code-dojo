@@ -1,0 +1,5 @@
+[
+  "Look at what a plain `Map` already gives you: O(1) `get`, `set`, `delete` and `has`, and iteration in insertion order.",
+  "`map.delete(key)` followed by `map.set(key, value)` moves `key` to the end of the iteration order. If every use does that, the first key is always the least recently used.",
+  "`map.keys().next()` returns the first key without copying anything: check `done` before you use `value`. Keep the fields private with `#entries` (or `private readonly entries`), and expose the count with a getter, `get size(): number`."
+]

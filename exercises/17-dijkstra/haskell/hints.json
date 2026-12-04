@@ -1,0 +1,5 @@
+[
+  "`Data.Set (Int, Int)` of (cost, node) pairs works as a priority queue: `Set.minView` pops the cheapest. When a node gets cheaper, `Set.delete` its old pair before you insert the new one, and the set never holds stale entries.",
+  "`accumArray (flip (:)) [] (0, n - 1) [(from, (to, cost)) | (from, to, cost) <- roads]` from `Data.Array` builds all the adjacency lists in one pass. Keep costs and predecessors in `Data.IntMap.Strict` maps.",
+  "Write the main loop as `go queue cost prev` and fold over a node's roads to relax them. Bang patterns (`{-# LANGUAGE BangPatterns #-}`, then `go !queue !cost !prev`) keep the maps from piling up as thunks."
+]

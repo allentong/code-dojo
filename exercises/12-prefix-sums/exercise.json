@@ -1,0 +1,14 @@
+{
+  "title": "Account flows",
+  "track": "patterns",
+  "difficulty": 2,
+  "minutes": 30,
+  "skills": ["prefix sums", "hash maps", "64-bit arithmetic"],
+  "summary": "Range totals in O(1), periods with an exact net and the longest break-even run over a ledger of daily amounts.",
+  "hints": [
+    "Let prefix[i] be the sum of the first i days, with prefix[0] = 0. The sum of days from..to (to excluded) is then prefix[to] - prefix[from].",
+    "A period ending on day j sums to k exactly when some earlier prefix equals prefix[j + 1] - k. Walk the days once and keep a map from each prefix value to how many times you've seen it.",
+    "Put the empty prefix in the map (0, seen once) before the first day. Without it, periods that start on day 0 are missed.",
+    "For the longest break-even run, two equal prefixes mark a zero-sum run between them. Store the first index where each prefix value appears, and never overwrite it."
+  ]
+}

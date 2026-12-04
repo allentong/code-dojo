@@ -1,0 +1,6 @@
+[
+  "The JDK has this built in: `new LinkedHashMap<>(capacity, 0.75f, true)` keeps entries in access order, and overriding `removeEldestEntry` to return `size() > capacity` turns it into an LRU cache. Interviewers usually want you to build the structure by hand, so try that.",
+  "Declare the list node as a nested `private static final class Node<K, V>` with `key`, `value`, `prev` and `next`. It needs the key so eviction can also remove the map entry.",
+  "Two dummy sentinel nodes, `head` and `tail`, mean linking and unlinking never have to check for `null` neighbours.",
+  "Write two helpers, `unlink(node)` and `pushFront(node)`. A hit is unlink then pushFront. After inserting a new key, if `map.size() > capacity`, unlink `tail.prev` and `map.remove` its key."
+]

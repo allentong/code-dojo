@@ -1,0 +1,5 @@
+[
+  "Return a two-element array, `[onlyInA, onlyInB]`. The names in the return type are labels only.",
+  "Copy leftovers with a loop or `concat`. `push(...a.slice(i))` passes every element as an argument, and a million arguments overflow the call stack.",
+  "The pair count can pass 2^31, but `number` holds integers exactly up to 2^53, so there's no need for `BigInt`."
+]

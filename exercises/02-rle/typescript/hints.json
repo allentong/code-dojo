@@ -1,0 +1,5 @@
+[
+  "`s[i]` is the character at index `i`, so comparing `s[i]` with its neighbour finds where a run ends. In decode, `ch >= \"0\" && ch <= \"9\"` tests for a digit and `Number(ch)` gives its value.",
+  "`ch.repeat(n)` builds a whole run in one call. Collect the pieces in a `string[]` and finish with `parts.join(\"\")`.",
+  "Template literals make each encoded run short to write: `` `${count}${ch}` ``. Push it when the character changes, and once more after the loop for the last run."
+]

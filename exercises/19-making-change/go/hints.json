@@ -1,0 +1,5 @@
+[
+  "`make([]int, amount+1)` gives a zeroed table. Pick a marker for \"unreachable\", such as -1, and check for it before you add 1 to an entry.",
+  "Go has a built-in `max` (Go 1.21+). A tuple assignment like `best, bestBefore = max(best, bestBefore+payout), best` evaluates the right side first, so no temporary is needed.",
+  "Use `int64` for the counts and totals, as the signatures do. A literal such as `0` converts to `int64` on its own, but a variable of type `int` doesn't."
+]

@@ -1,0 +1,5 @@
+[
+  "`bounds xs` returns the inclusive index range `(lo, hi)`, and `xs ! i` reads an element in O(1). For a zero-based array the length is `hi + 1`.",
+  "Write a local `go lo hi` over the half-open window `[lo, hi)`. Guards read well here: `go lo hi | lo >= hi = lo | ...`.",
+  "Put `mid = lo + div (hi - lo) 2` in a `where` under `go`. Recurse with `go (mid + 1) hi` when `xs ! mid < target`, otherwise with `go lo mid`."
+]

@@ -1,0 +1,5 @@
+[
+  "A slice shares its backing array with the caller, so sorting `intervals` in place reorders their data. Sort a copy: `sorted := slices.Clone(intervals)`.",
+  "`slices.SortFunc(sorted, func(a, b [2]int) int { return cmp.Compare(a[0], b[0]) })` sorts by start.",
+  "`[2]int` is an array, which is a value: `last := merged[len(merged)-1]` is a copy, and changing `last[1]` changes nothing. Update in place with `merged[len(merged)-1][1] = max(...)`."
+]

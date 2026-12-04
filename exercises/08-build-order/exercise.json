@@ -1,0 +1,14 @@
+{
+  "title": "Build order",
+  "track": "core",
+  "difficulty": 3,
+  "minutes": 35,
+  "skills": ["graphs", "topological sort", "priority queue", "cycle detection"],
+  "summary": "Order tasks so dependencies run first; report tasks stuck behind a cycle.",
+  "hints": [
+    "Count each task's unmet prerequisites (its in-degree). Tasks with zero are ready.",
+    "Repeatedly take the smallest ready task, append it to the order, and decrement the count of every task that depends on it. Any that reach zero become ready.",
+    "Keep the ready tasks in a sorted structure (ordered set, min-heap) so 'smallest' is cheap.",
+    "If you run out of ready tasks before every task is scheduled, the leftovers are exactly the blocked tasks."
+  ]
+}

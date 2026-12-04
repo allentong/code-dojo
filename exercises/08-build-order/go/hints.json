@@ -1,0 +1,5 @@
+[
+  "Two maps cover the graph: `unmet := map[string]int{}` (prerequisites not yet run) and `dependents := map[string][]string{}` (who waits on each task). A task missing from `unmet` reads as 0, so it is ready.",
+  "For a min-heap, implement `heap.Interface` on `type minHeap []string` (`Len`, `Less`, `Swap`, plus `Push(x any)` and `Pop() any` on a pointer receiver) and use `heap.Push(h, t)` / `heap.Pop(h).(string)`. A slice you re-sort with `slices.Sort` before each pick also works at this size.",
+  "Map iteration order is random, so build `blocked` by walking `tasks`, then `slices.Sort(blocked)`. Return `nil, &CycleError{Blocked: blocked}` on a cycle and `order, nil` otherwise."
+]

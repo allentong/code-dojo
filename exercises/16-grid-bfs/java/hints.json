@@ -1,0 +1,5 @@
+[
+  "`ArrayDeque<int[]>` works as both a queue (`add` and `poll`) and a stack (`push` and `pop`). Store a cell as `new int[] {row, column}`.",
+  "Make `int[][] dist` the shape of the grid and fill each row with -1 using `Arrays.fill`. A cell still at -1 hasn't been reached, so the same array serves as the seen set.",
+  "Even with a larger stack, a recursive flood fill over 360,000 cells throws `StackOverflowError`. Push cells onto a deque and pop them in a loop instead."
+]

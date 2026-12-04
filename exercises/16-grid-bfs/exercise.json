@@ -1,0 +1,14 @@
+{
+  "title": "Courier on a city grid",
+  "track": "patterns",
+  "difficulty": 2,
+  "minutes": 35,
+  "skills": ["breadth-first search", "flood fill", "multi-source BFS", "grids"],
+  "summary": "Shortest route, connected zones and distance to the nearest courier on a grid with walls.",
+  "hints": [
+    "Treat each cell as a node with up to four neighbours. Write one helper that lists the walkable neighbours of a cell and use it in all three parts.",
+    "Breadth-first search with a queue visits cells in order of distance, so the first time you reach a cell is the shortest way there. Mark a cell as seen when you add it to the queue, not when you take it out.",
+    "Zones: scan every cell. Each walkable cell you haven't seen yet starts a new zone; flood it with an explicit queue or stack and mark everything you reach.",
+    "Courier distances: put every C in the queue at distance 0 before you start. One search then gives each cell its distance to the nearest courier."
+  ]
+}

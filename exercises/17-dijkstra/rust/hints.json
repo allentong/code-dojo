@@ -1,0 +1,5 @@
+[
+  "`BinaryHeap` is a max-heap. Push `Reverse((cost, node))` from `std::cmp::Reverse` to pop the cheapest pair first; tuples compare field by field.",
+  "Build `vec![Vec::new(); n]` adjacency lists of `(to, cost)` once, then index them with `&outgoing[node]` inside the loop.",
+  "A `Vec<Option<i64>>` for costs keeps \"not reached yet\" apart from real costs. `map_or(true, |best| candidate < best)` reads as \"unreached, or cheaper\", and `cost[goal]?` returns `None` early from `cheapest_path`."
+]

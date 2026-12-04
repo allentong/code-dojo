@@ -1,0 +1,37 @@
+{
+  "name": "code-dojo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local practice site for writing Rust, TypeScript, Go, Haskell and Java by hand",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node server/main.ts",
+    "selftest": "node scripts/selftest.ts",
+    "build": "node scripts/build-client.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p client/tsconfig.json"
+  },
+  "dependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-go": "^6.0.1",
+    "@codemirror/lang-java": "^6.0.1",
+    "@codemirror/lang-javascript": "^6.2.3",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-rust": "^6.0.1",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/legacy-modes": "^6.5.0",
+    "@codemirror/search": "^6.5.10",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@codemirror/view": "^6.36.0",
+    "@replit/codemirror-vim": "^6.4.0",
+    "esbuild": "^0.25.0",
+    "marked": "^16.0.0"
+  }
+}

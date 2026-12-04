@@ -1,0 +1,6 @@
+[
+  "Inside `Parser $ \\s -> ...` you are writing a `Maybe` computation, so do-notation in the `Maybe` monad handles the failure plumbing: `do (a, rest) <- p s; pure (f a, rest)`.",
+  "`Maybe` is already an `Alternative`, so `Parser p <|> Parser q = Parser $ \\s -> p s <|> q s` tries `q` on the same input when `p` fails.",
+  "`<$`, `*>` and `<*` keep one side and drop the other: `(+) <$ symbol '+'` is a parser that returns `(+)`, and `symbol '(' *> expr <* symbol ')'` keeps only the `expr`.",
+  "`guard` from `Control.Monad` works in any `Alternative`: after parsing the divisor `d`, `guard (d /= 0)` fails the parse, and `evaluate` turns that into `Nothing`."
+]

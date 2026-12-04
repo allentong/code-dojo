@@ -1,0 +1,5 @@
+[
+  "For days until higher, walk from the last day back to the first. Then each day's answer is on top of a stack (a plain list) of later days, after `dropWhile` removes the ones that aren't higher. `reverse (zip [0 ..] prices)` gives the days with their indexes, and consing the answers puts them back in order.",
+  "`Data.Sequence` is the deque: `|>` pushes at the back, and the patterns `rest :|> x` and `x :<| rest` match either end.",
+  "Use bang patterns (`{-# LANGUAGE BangPatterns #-}`) on the deque and on accumulators such as the best area, so a million steps don't pile up as unevaluated thunks."
+]

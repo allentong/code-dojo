@@ -1,0 +1,5 @@
+[
+  "Return a tuple of two lists: `return only_in_a, only_in_b`. The tests tell a tuple from a list.",
+  "After the loop, `only_in_a.extend(a[i:])` adds whatever is left. Slicing past the end gives an empty list, not an error.",
+  "Python ints never overflow, so the pair count needs no special type. Avoid `x in b` on a list: each check scans the whole list."
+]

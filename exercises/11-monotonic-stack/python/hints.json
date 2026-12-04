@@ -1,0 +1,5 @@
+[
+  "A plain list is the stack: `append`, `pop()` and `stack[-1]` for the top. Store indexes, not prices, so you can work out distances.",
+  "`collections.deque` is the deque: `append`, `pop`, `popleft`, and `window[0]` / `window[-1]` to peek. `list.pop(0)` is O(n), so it can't stand in for `popleft`.",
+  "Appending a sentinel, `for i, h in enumerate([*heights, 0])`, flushes the rectangle stack at the end without a second loop."
+]

@@ -1,0 +1,5 @@
+[
+  "`s.codePoints().toArray()` gives an `int[]` of code points to index. `map.put` returns the previous value (or `null`), so one call both reads the last position and stores the new one.",
+  "`ArrayDeque<Long>` is the queue: `peekFirst`, `pollFirst`, `addLast` and `size`. `users.computeIfAbsent(userId, id -> new ArrayDeque<>())` gets or creates a user's queue.",
+  "`peekFirst()` returns a boxed `Long`. Comparing it with a `long` using `<=` unboxes it, which is fine. Comparing two `Long`s with `==` checks identity, not value."
+]

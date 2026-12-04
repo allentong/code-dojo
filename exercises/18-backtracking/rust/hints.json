@@ -1,0 +1,5 @@
+[
+  "Recursive closures don't work well in Rust. Write a private helper `fn` that takes the shared state as `&mut Vec<...>` arguments, or put that state in a small struct with a recursive method.",
+  "`orderings` returns `&'a str` borrowed from the input, so no strings are copied: `items.to_vec()` gives you a sortable `Vec<&'a str>`, and `order.clone()` records a result. `Vec<&str>` compares element by element, so `sort_unstable` already sorts lexicographically.",
+  "`text[start..].starts_with(word)` checks a word at a position (the text is ASCII, so byte offsets are safe). A `Vec<bool>` of positions known to lead nowhere is all the memo `split_phrase` needs, and `picked.join(\" \")` builds a result."
+]

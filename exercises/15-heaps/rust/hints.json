@@ -1,0 +1,5 @@
+[
+  "`std::collections::BinaryHeap` is a max-heap. Wrap items in `std::cmp::Reverse` to get a min-heap.",
+  "Tuples compare field by field, so `Reverse((timestamp, stream, position))` breaks timestamp ties by stream index, and `(distance, id)` orders drivers. `into_sorted_vec()` returns the heap's items in ascending order.",
+  "Convert with `i64::from` before subtracting and squaring coordinates, and with `f64::from` before adding the two middle latencies. In a debug build an `i32` overflow panics."
+]

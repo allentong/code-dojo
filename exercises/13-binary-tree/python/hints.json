@@ -1,0 +1,5 @@
+[
+  "`None` is the empty tree, so `if node is None: return 0` is the usual first line. Trees here are up to about 3,000 levels deep, which fits in the recursion limit of 10,000.",
+  "For level order, build the next level as a new list from the current one. If you use a queue instead, use `collections.deque`: `list.pop(0)` moves every remaining item and makes the walk O(n^2).",
+  "To carry a running best through a recursion, declare `best = 0` in the outer function and update it from an inner function with `nonlocal best`. For BST bounds, `-math.inf` and `math.inf` are below and above every int."
+]

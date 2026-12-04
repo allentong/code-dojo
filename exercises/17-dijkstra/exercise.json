@@ -1,0 +1,14 @@
+{
+  "title": "Cheapest delivery routes",
+  "track": "patterns",
+  "difficulty": 3,
+  "minutes": 40,
+  "skills": ["graphs", "Dijkstra's algorithm", "priority queue", "path reconstruction"],
+  "summary": "Find the cheapest cost to every node of a road network, and one cheapest route to a goal.",
+  "hints": [
+    "Settle nodes in order of cost. The unsettled node with the smallest known cost can't get any cheaper, because every road costs 0 or more.",
+    "Keep the frontier in a min-heap of (cost so far, node). When a road makes a neighbour cheaper, record the new cost and push the pair.",
+    "A node can end up in the heap several times. When you pop a pair whose cost is higher than the best you have recorded for that node, skip it.",
+    "For the route, remember which node each cheaper cost came from. Walk those links back from the goal to the start, then reverse."
+  ]
+}

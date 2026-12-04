@@ -1,0 +1,6 @@
+[
+  "`text.split(\"\\n\")` gives the lines; the array index plus one is the line number. `strip()` removes surrounding whitespace, including a trailing `\\r`.",
+  "`line.indexOf('=')` returns -1 when there is no `=`. `substring(0, i)` and `substring(i + 1)` give the two sides.",
+  "`map.putIfAbsent(key, value)` returns the existing value, or `null` if the key was new: one call both checks for a duplicate and inserts.",
+  "Fill in `message` with a switch expression over `kind`: `case DUPLICATE_KEY -> \"duplicate key '\" + key + \"'\";`. Then `throw new ConfigException(lineNo, ConfigException.Kind.EMPTY_KEY, null)` where the rules fail."
+]

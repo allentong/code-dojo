@@ -1,0 +1,5 @@
+[
+  "`[0] + [amount + 1] * amount` builds the table with a sentinel that no real answer can reach, since every coin is at least 1. Then `min(fewest[a], fewest[a - coin] + 1)` needs no special case.",
+  "Python integers never overflow, so the large counts need nothing special.",
+  "Tuple assignment updates both running totals at once: `best, best_before = max(best, best_before + payout), best`. The right side is evaluated before anything is assigned."
+]

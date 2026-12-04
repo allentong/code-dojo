@@ -1,0 +1,5 @@
+[
+  "`null` is the empty tree. After `if (node === null) return ...`, TypeScript narrows `node` to `TreeNode`, so `node.left` type-checks.",
+  "To carry a running best through a recursion, declare `let best = 0` in the outer function and update it from an inner arrow function that returns the height.",
+  "For BST bounds, start with `-Infinity` and `Infinity`: every number is strictly between them, including the 32-bit extremes."
+]

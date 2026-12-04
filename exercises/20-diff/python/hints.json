@@ -1,0 +1,5 @@
+[
+  "Two plain lists are enough for the edit distance: start with `prev = list(range(len(b) + 1))` and build each new row with `append`. `enumerate(a, start=1)` gives 1-based row numbers.",
+  "Build the LCS table with `[[0] * (m + 1) for _ in range(n + 1)]`. Writing `[[0] * (m + 1)] * (n + 1)` repeats one row object, so every row changes together.",
+  "A recursive `d(i, j)` with `@functools.cache` also works at the sizes here (the long edit distance test uses 1,000 characters in Python), but it makes a million cached calls and recurses 2,000 deep. Filling rows bottom-up is faster and simpler to reason about."
+]

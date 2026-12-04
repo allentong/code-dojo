@@ -1,0 +1,5 @@
+[
+  "`events.push(...)` appends in place. `events = [...events, ...more]` or `events.concat(more)` copies the whole list every sample, which is quadratic on the big test.",
+  "`stack.join(\";\")` makes a good `Map` key. `[...map.keys()].sort()` with no comparator sorts by UTF-16 code units, which is the character-code order the prompt asks for; `localeCompare` is not.",
+  "For level 3, `[...map].sort((a, b) => b[1] - a[1] || ...)` sorts by total descending. For the name tie-break, return -1 or 1 from `a[0] < b[0]` rather than subtracting strings."
+]

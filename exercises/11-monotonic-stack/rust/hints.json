@@ -1,0 +1,5 @@
+[
+  "`Vec` is the stack (`push`, `pop`, `last`) and `std::collections::VecDeque` is the deque (`push_back`, `pop_back`, `pop_front`, `front`, `back`). Store `usize` indexes.",
+  "`while let Some(&top) = stack.last() { if ... { break; } stack.pop(); ... }` copies the index out, so the borrow ends before you pop. In a loop condition, `deque.back().is_some_and(|&j| values[j] <= v)` reads well.",
+  "Heights are `u32` and widths are `usize`. Cast both before multiplying: `height as u64 * width as u64`."
+]

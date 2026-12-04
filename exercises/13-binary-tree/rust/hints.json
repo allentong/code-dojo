@@ -1,0 +1,5 @@
+[
+  "The functions take `Option<&Node>`. Pass a child with `node.left.as_deref()`, which turns `&Option<Box<Node>>` into `Option<&Node>`. `let Some(node) = root else { return 0 };` handles the empty tree in one line.",
+  "A helper can return two values as a tuple, for example `(height, diameter)`, so the diameter takes one pass.",
+  "For BST bounds use `Option<i32>`, where `None` means no bound: `low.is_none_or(|low| node.val > low)`. Starting from `i32::MIN` would reject a tree that holds `i32::MIN`."
+]

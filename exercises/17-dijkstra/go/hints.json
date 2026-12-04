@@ -1,0 +1,5 @@
+[
+  "`container/heap` needs a type that implements `heap.Interface`: `Len`, `Less` and `Swap` on a slice type, plus `Push(x any)` and `Pop() any` on a pointer receiver. Then call `heap.Push(h, e)` and `heap.Pop(h).(entry)`, not the methods directly.",
+  "A small `entry struct { cost int64; node int }` keeps the heap readable. Build `outgoing := make([][]Road, n)` once and append each road to its `From` slot.",
+  "Fill the cost slice with -1 up front and treat -1 as \"not reached yet\" while relaxing. For the route, append to a slice while walking `prev` back from `goal`, then `slices.Reverse` it."
+]

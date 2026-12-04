@@ -1,0 +1,5 @@
+[
+  "`zipWith (==) from to` compares the two stacks position by position; `length (takeWhile id ...)` is the common prefix. `drop common` gives the frames that end or start, and `reverse` puts the ends innermost first.",
+  "`zipWith3` over the timestamps, the previous stacks (`[] : stacks`) and the stacks builds one event list per sample; `concat` joins them lazily in linear time. Avoid `acc ++ new` inside a left fold, which is quadratic.",
+  "`Map.fromListWith (+)` counts in one pass, and `Map.toAscList` comes out sorted by key in character order. For the ranking, `sortOn (\\(name, total) -> (Down total, name))` from `Data.Ord` and `Data.List`."
+]

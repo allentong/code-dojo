@@ -1,0 +1,5 @@
+[
+  "Build the prefix sums in the constructor as an array of length `n + 1` with `prefix[0] = 0`, and keep it in a private field (`readonly #prefix`). Then `net` is one subtraction.",
+  "A `Map<number, number>` counts prefix values: `counts.get(x) ?? 0` reads a missing key as 0.",
+  "For the first index of each prefix, check `get` (or `has`) before you `set`, so a later repeat never overwrites the earliest index."
+]

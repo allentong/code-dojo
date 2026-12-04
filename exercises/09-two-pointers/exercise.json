@@ -1,0 +1,14 @@
+{
+  "title": "Reconcile sorted ledgers",
+  "track": "patterns",
+  "difficulty": 1,
+  "minutes": 20,
+  "skills": ["two pointers", "merging sorted lists", "64-bit counts"],
+  "summary": "Diff two sorted id lists in one pass, then count pairs of amounts under a limit.",
+  "hints": [
+    "Both inputs are already sorted. Put a pointer at the start of each list and compare the two values they point at.",
+    "In reconcile, the smaller of the two values can't appear later in the other list, so it belongs to its own side's result. Equal values match: skip both. When one list runs out, everything left in the other has no match.",
+    "For pairs, put one pointer at each end. If amounts[lo] + amounts[hi] fits the limit, amounts[lo] also fits with every index between lo and hi, because those amounts are no bigger.",
+    "So when the sum fits, count hi - lo pairs and move lo right. When it doesn't fit, amounts[hi] can't pair with anything left, so move hi left. Stop when the pointers meet."
+  ]
+}

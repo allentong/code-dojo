@@ -1,0 +1,5 @@
+[
+  "Write a private recursive helper that takes the current choices as a `List` plus the results list. Add a choice, recurse, then `remove(list.size() - 1)` to undo it.",
+  "When you record a result, store a copy with `List.copyOf(current)` or `new ArrayList<>(current)`. Storing `current` itself gives you many references to one list that ends up empty.",
+  "Sort a copy, not the caller's list: `items.stream().sorted().toList()` or `prices.clone()` then `Arrays.sort`. For `splitPhrase`, `text.startsWith(word, start)` checks a word at a position, and a `boolean[]` of positions that led nowhere is all the memo you need."
+]

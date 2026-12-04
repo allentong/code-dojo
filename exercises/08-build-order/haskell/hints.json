@@ -1,0 +1,5 @@
+[
+  "`Data.Set` doubles as a priority queue: `Set.minView ready` returns `Just (smallest, rest)`, or `Nothing` when nothing is ready.",
+  "Build the graph with `Map.fromListWith`: `(++)` collects each task's dependents and `(+)` counts prerequisites. `Set.fromList deps` drops repeated dependencies first.",
+  "Write the loop as `go ready waiting order`, consing each finished task onto `order`. When `ready` runs out, return `Right (reverse order)` if nothing is waiting, or `Left (Map.keys waiting)`, which is already sorted."
+]

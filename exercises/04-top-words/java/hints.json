@@ -1,0 +1,5 @@
+[
+  "`map.merge(word, 1, Integer::sum)` adds one to a count, inserting 1 the first time. `Collectors.toMap(key, value, Integer::sum)` does the same inside a stream.",
+  "`Pattern.compile(\"[A-Za-z]+\").matcher(text).results()` streams every word. Lowercase with `toLowerCase(Locale.ROOT)` so the result doesn't depend on the machine's locale.",
+  "Build the order from parts: `Comparator.comparingInt(WordCount::count).reversed().thenComparing(WordCount::word)`. Then `sorted(...)`, `limit(k)` and `toList()`."
+]

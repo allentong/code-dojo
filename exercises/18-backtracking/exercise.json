@@ -1,0 +1,14 @@
+{
+  "title": "Menu bundles",
+  "track": "patterns",
+  "difficulty": 2,
+  "minutes": 35,
+  "skills": ["backtracking", "recursion", "pruning", "memoization"],
+  "summary": "List every bundle that hits a budget, every ordering of a menu, and every way to split a phrase into words.",
+  "hints": [
+    "All three are the same loop: make a choice, recurse on what is left, undo the choice. Record a result when nothing is left to decide.",
+    "Bundles: sort the prices and only allow the next price to be the same as or after the last one you picked. Each combination then comes out once, ascending, already in lexicographic order. Stop when a price is above what is left of the budget.",
+    "Orderings: sort the items first and try unused items in that order at every position. The results then come out in lexicographic order with no sorting at the end.",
+    "Split: when the rest of the text starting at some position can't be split, remember that position. Without that, a text like many a's followed by a b is explored an exponential number of times."
+  ]
+}

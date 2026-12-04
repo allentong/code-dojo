@@ -1,0 +1,5 @@
+[
+  "`a[i].cmp(&b[j])` returns an `Ordering`, and a `match` on `Less`, `Equal` and `Greater` reads well.",
+  "After the loop, `extend_from_slice(&a[i..])` copies whatever is left. An empty range like `a[a.len()..]` is fine.",
+  "Indexes are `usize`, so `amounts.len() - 1` panics on an empty slice in a debug build. Guard it or use `saturating_sub(1)`, and convert the gap with `(hi - lo) as i64`."
+]

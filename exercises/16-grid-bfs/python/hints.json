@@ -1,0 +1,5 @@
+[
+  "`collections.deque` is the queue: `append` to add and `popleft` to take, both O(1). `list.pop(0)` shifts every remaining item and gets slow on large grids.",
+  "Build the distances as `[[-1] * len(row) for row in grid]`. A cell still at -1 hasn't been reached yet, so the same table doubles as the seen set. Don't write `[[-1] * w] * h`: that repeats one row object h times.",
+  "The recursion limit here is 10,000, and a zone can hold 360,000 cells. Flood fill with a list as an explicit stack: `append` to push, `pop` to take the last cell."
+]

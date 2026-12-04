@@ -1,0 +1,14 @@
+{
+  "title": "Binary trees",
+  "track": "patterns",
+  "difficulty": 2,
+  "minutes": 40,
+  "skills": ["recursion", "breadth-first search", "tree invariants"],
+  "summary": "Depth, level order, diameter, lowest common ancestor and BST validation in one pass each.",
+  "hints": [
+    "Start every function with the empty tree. After that, most of them get an answer from the left subtree and one from the right, then combine the two at the node.",
+    "Level order: keep the nodes of the current level in a list. Record their values, then build the next level from their children, left before right.",
+    "Diameter and lowest common ancestor both pass extra information up. For the diameter, return each subtree's height and keep the best left height + right height seen at any node. For the ancestor, return what each side found: if both sides found one of p and q, this node is the answer.",
+    "BST: pass down the open range a value must fall in. Going left, the node's value becomes the upper bound; going right, it becomes the lower bound. Start with no bounds at all, because the 32-bit minimum and maximum are valid values."
+  ]
+}

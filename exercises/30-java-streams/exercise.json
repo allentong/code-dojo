@@ -1,0 +1,15 @@
+{
+  "title": "Order reports with streams",
+  "track": "idioms",
+  "difficulty": 2,
+  "minutes": 35,
+  "skills": ["records", "Stream API", "Collectors.groupingBy", "Comparator chains", "Optional"],
+  "summary": "Answer five reporting questions over a list of orders with streams and collectors.",
+  "hints": [
+    "groupingBy takes up to three arguments: the key, a map factory (TreeMap::new gives you sorted keys), and a downstream collector such as summingLong(Order::amountCents).",
+    "For topCustomers, group to customer -> total first, then stream the entries, sort, limit(n) and map to CustomerTotal.",
+    "Comparator.comparingLong(CustomerTotal::totalCents).reversed().thenComparing(CustomerTotal::customer) sorts by total descending, then name.",
+    "YearMonth.from(order.date()) gives the month key.",
+    "For largestOrder, filter by category and use max with a comparator. Ties: larger amount wins, then earlier date, then smaller id."
+  ]
+}

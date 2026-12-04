@@ -1,0 +1,5 @@
+[
+  "`math.Floor(float64(a) * (float64(b) / float64(c)))` divides in floating point first, and `100 * 0.29` comes out as 28.999... Stay in `int64`: `a * b / c` and `a * b % c` are exact for non-negative values.",
+  "Go's `/` truncates toward zero and `%` keeps the sign of the dividend, so negative totals need their own handling. Split the absolute value and negate the shares at the end.",
+  "The comparator for `slices.SortFunc` returns a negative number when `a` should come first, so read the tie-break line carefully. Then check which slice the loop that adds cents indexes. In `fmt.Sprintf`, `%02d` pads to two digits."
+]

@@ -1,0 +1,5 @@
+[
+  "Keep a `HashMap<Integer, Message>` of live messages and a `TreeSet<Integer>` of live ids per channel. Records are immutable, so `edit` stores a new `Message`.",
+  "`ids.headSet(before, false).descendingIterator()` walks a before page newest first. `ids.tailSet(after, false).iterator()` walks an after page oldest first, so `Collections.reverse` the page when it is full.",
+  "A `switch` with record patterns (`case Cursor.Before(int id) -> ...`) reads the cursor, and the compiler checks every case is covered. For read state, `map.merge(user, id, Math::max)` keeps the marker from moving backwards."
+]

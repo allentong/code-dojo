@@ -1,0 +1,5 @@
+[
+  "`heapq` turns a plain list into a min-heap: `heappush`, `heappop`, and `heapreplace` to pop and push in one step. `heap[0]` is the smallest item.",
+  "Tuples compare field by field, so `(timestamp, stream_index, position)` breaks ties by stream index. There is no max-heap, so push `-value` for the lower half of the latencies and negate it again when you read it.",
+  "`heapq.nsmallest(k, items, key=...)` keeps only the best k while it scans, which is O(n log k). A key of `(squared_distance, id)` handles ties."
+]

@@ -1,0 +1,6 @@
+[
+  "`Stream.toList()` (Java 16+) replaces `collect(Collectors.toList())`. `import static java.util.stream.Collectors.*;` lets you write `groupingBy(...)` instead of `Collectors.groupingBy(...)`.",
+  "The three-argument `groupingBy(key, TreeMap::new, downstream)` returns a `TreeMap`, which already is a `SortedMap`. No cast or copy needed.",
+  "`collectingAndThen(downstream, finisher)` post-processes each group: `mapping(Order::customer, collectingAndThen(toCollection(TreeSet::new), List::copyOf))` gives a sorted, distinct `List`.",
+  "`.reversed()` flips the whole comparator chain built so far. To flip a single key, pass a second comparator: `thenComparing(Order::date, Comparator.reverseOrder())`."
+]

@@ -1,0 +1,5 @@
+[
+  "Two maps keyed by task name do the bookkeeping: `Map<string, string[]>` for the tasks waiting on each task, and `Map<string, number>` for how many prerequisites each task still waits on.",
+  "JavaScript has no built-in priority queue. A `string[]` kept sorted is enough here: `sort()` the initially ready tasks, take the smallest with `shift()`, and insert newly ready tasks at the right place with `splice(i, 0, task)`.",
+  "Return the union directly: `{ ok: true, order }` or `{ ok: false, blocked }`. `tasks.filter(...)` returns a new array, so you can `sort()` it without touching the caller's input."
+]

@@ -1,0 +1,1 @@
+["`s.chars()` iterates the characters, and a `Vec<char>` is your stack.", "`stack.pop()` returns `Option<char>`, so `stack.pop() != Some(opener)` handles the empty stack in the same comparison.", "A `match` with arms like `'(' | '[' | '{' => ...` keeps the cases readable."]

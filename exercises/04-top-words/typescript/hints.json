@@ -1,0 +1,5 @@
+[
+  "A `Map<string, number>` does the counting. `counts.get(word) ?? 0` covers the first time you see a word.",
+  "`text.matchAll(/[A-Za-z]+/g)` yields every word in order. Lowercase each one before counting.",
+  "`[...counts]` turns the map into `[word, count]` pairs. `sort` takes a comparator that returns a negative or positive number: `countB - countA || (wordA < wordB ? -1 : 1)` compares by count and falls back to the word. Finish with `.slice(0, k)`."
+]

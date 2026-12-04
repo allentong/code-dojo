@@ -1,0 +1,5 @@
+[
+  "`xs.length` is a field, not a method. The answer can be `xs.length` itself, so start `hi` there.",
+  "`(lo + hi) / 2` overflows once `lo + hi` passes `Integer.MAX_VALUE`. Write `lo + (hi - lo) / 2` or `(lo + hi) >>> 1`.",
+  "`java.util.Arrays.binarySearch` won't do it for you: with duplicates it returns any matching index, not the first."
+]

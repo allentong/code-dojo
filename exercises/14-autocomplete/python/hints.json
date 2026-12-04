@@ -1,0 +1,5 @@
+[
+  "A small node class with `__slots__ = (\"children\", \"score\", \"count\")` keeps 100,000 words light. `children` is a dict from letter to node, and `score` is `None` when no word ends there, so 0 and negative scores still mark a word.",
+  "Keep `count` on every node: how many stored words pass through it. `add` and `remove` adjust it on each node along the path, and `count_prefix` just reads it, without walking the subtree.",
+  "Collect `(-score, word)` pairs: a plain `sort()` then orders them by score descending, then alphabetically. Strings compare by character code, which is alphabetical for a to z."
+]

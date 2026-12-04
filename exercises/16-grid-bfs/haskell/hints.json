@@ -1,0 +1,5 @@
+[
+  "Indexing a list with `!!` is O(n). Copy the grid into a `Data.Array.Unboxed` `UArray Int Char` indexed by `r * width + c` so each lookup is O(1).",
+  "Search one layer at a time: keep the current frontier as a list, collect the unseen neighbours of the whole layer into a `Data.IntSet`, give them all distance `d + 1`, and repeat until the frontier is empty. Store distances in a `Data.IntMap.Strict`.",
+  "For zones, thread an `IntSet` of seen cells through a loop over every cell, and flood each new zone with a list used as a stack. Bang patterns on the accumulators keep the thunks from piling up."
+]

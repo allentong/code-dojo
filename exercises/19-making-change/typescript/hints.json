@@ -1,0 +1,5 @@
+[
+  "`new Array<number>(amount + 1).fill(Infinity)` makes a table where `Infinity` means \"can't make this amount yet\". `Infinity + 1` is still `Infinity`, so `Math.min` needs no special case.",
+  "`number` holds integers exactly up to 2^53, which covers every answer here. Don't reach for `BigInt`.",
+  "For `bestSchedule`, two `let` variables updated in a `for...of` loop are enough. Compute the new value into a `const` before you overwrite either one."
+]

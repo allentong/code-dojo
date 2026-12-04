@@ -1,0 +1,5 @@
+[
+  "Backtracking with one shared array: `push` a choice, recurse, then `pop` it. When you record a result, store a copy (`[...bundle]`), or every result ends up as the same emptied array.",
+  "`sort()` with no comparator compares as strings, so `[10, 9].sort()` gives `[10, 9]`. Sort numbers with `sort((a, b) => a - b)`; for strings the default is what you want. Both sort in place, so copy the input first.",
+  "`text.startsWith(word, start)` checks a word at a position without slicing. A `Set<number>` of start positions that led nowhere is all the memo `splitPhrase` needs."
+]

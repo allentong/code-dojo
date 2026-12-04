@@ -1,0 +1,5 @@
+[
+  "Fold over the characters of the first string with `foldl'`, carrying one row of the table as a list. Bang the new cells (`let !cell = ...`) so 4,000,000 additions don't pile up as thunks.",
+  "For the LCS table, `scanr` can build every row from the last line of `a` upwards, and `listArray` from `Data.Array.Unboxed` turns the rows into a `UArray (Int, Int) Int` with O(1) lookups.",
+  "Write the walk as a recursive function on both remaining lists plus the indexes `i` and `j`. When either list runs out, `map (\"- \" ++) xs ++ map (\"+ \" ++) ys` finishes the diff."
+]

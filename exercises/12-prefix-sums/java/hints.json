@@ -1,0 +1,5 @@
+[
+  "Keep a `private final long[] prefix` of length `n + 1` as a field. `net(from, to)` is `prefix[to] - prefix[from]`.",
+  "`HashMap<Long, Long>` counts prefixes: `counts.getOrDefault(p - k, 0L)` reads, and `counts.merge(p, 1L, Long::sum)` increments.",
+  "For the first index, `firstSeen.putIfAbsent(p, i + 1)` keeps the earliest index and returns it, or returns `null` when it just stored the new one."
+]

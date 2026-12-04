@@ -1,0 +1,5 @@
+[
+  "The cache is a persistent value: `insert` and `lookup` return a new cache and leave the old one intact. A record with strict fields (`!Int`) keeps updates from piling up as thunks.",
+  "`Data.Map.Strict` gives O(log n) lookup by key, and `Data.IntMap.Strict` is a fast ordered map keyed by `Int`. A counter field in the record can hand out an increasing `Int` on every use.",
+  "Store `Map k (Int, v)` (key to last-use tick and value) next to `IntMap k` (tick to key). `IntMap.minView` pops the smallest tick, which is the least recently used key. When you refresh a key, delete its old tick first."
+]

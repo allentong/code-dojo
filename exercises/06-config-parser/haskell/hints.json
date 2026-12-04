@@ -1,0 +1,5 @@
+[
+  "`lines` splits on `\\n`, and `zip [1 ..]` numbers the lines. `dropWhileEnd isSpace . dropWhile isSpace` trims both ends, `\\r` included.",
+  "`break (== '=') line` splits at the first `=`. The second half still starts with the `=`, or is empty when there is none, so pattern match on `(key, \"\")` and `(key, _ : value)`.",
+  "`Either ConfigError` is a monad that stops at the first `Left`. `foldM` from `Control.Monad` threads the map through the numbered lines: `foldM addLine Map.empty numbered`, where `addLine` returns `Left err` or `Right updatedMap`."
+]

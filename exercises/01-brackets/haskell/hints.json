@@ -1,0 +1,1 @@
+["Carry the stack as an accumulator in a helper: `go :: String -> String -> Bool`, taking the stack and the rest of the input.", "Pattern match on the input: `go stack [] = null stack`, then handle `go stack (c : cs)`.", "`lookup c [(')', '('), ...]` finds the opener for a closer and returns a `Maybe`."]

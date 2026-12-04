@@ -1,0 +1,5 @@
+[
+  "`re.findall(r\"[A-Za-z]+\", text)` returns every word in order. Don't use `str.isalpha` or `\\w`: both accept non-ASCII letters, and `\\w` also matches digits and `_`.",
+  "`collections.Counter` counts an iterable in one call. Watch out: `Counter.most_common(k)` breaks ties by first appearance, not alphabetically.",
+  "`sorted(counts.items(), key=...)` with a tuple key sorts on several fields. Negate the count to get highest first while the word stays ascending, then slice `[:k]`."
+]

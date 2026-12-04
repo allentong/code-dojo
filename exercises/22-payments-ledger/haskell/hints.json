@@ -1,0 +1,5 @@
+[
+  "A record with strict fields holding `Map String Account` from `Data.Map.Strict` covers Level 1. Write \"run the due payments\" as a plain `Ledger -> Ledger` function and apply it first in every operation.",
+  "A `Map (Int, Int) Payment` keyed by `(dueTime, creationNumber)` works as a priority queue: `Map.lookupMin` finds the earliest payment and `Map.delete` removes it. Cancelling is the same delete, once you can get from a payment id to its key.",
+  "`sortOn (\\(acct, a) -> (Down (outgoing a), acct))`, with `Down` from `Data.Ord`, sorts by total descending and then by id."
+]

@@ -1,0 +1,5 @@
+[
+  "A `Map<string, { balance: number; outgoing: number }>` holds the accounts. Every amount here stays far below 2^53, so `number` is exact.",
+  "There is no built-in priority queue. A binary heap in an array is about 30 lines: push appends and sifts up, pop moves the last item to the root and sifts down. Compare by due time, then by creation number.",
+  "For the Level 2 sort, return `b.outgoing - a.outgoing`, and for equal totals `a.id < b.id ? -1 : 1`. `localeCompare` follows language rules (it puts \"a\" before \"B\"), not the plain string order the tests expect."
+]

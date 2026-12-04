@@ -1,0 +1,14 @@
+{
+  "title": "Rate limiter",
+  "track": "patterns",
+  "difficulty": 2,
+  "minutes": 30,
+  "skills": ["sliding window", "queues", "hash maps", "stateful API"],
+  "summary": "Sliding windows over a string and over timestamps, then a per-user rate limiter.",
+  "hints": [
+    "All three parts keep a window with a left and a right edge. The right edge takes one new item at a time, and the left edge only ever moves forward.",
+    "For the longest run, remember the last index where each character appeared. When the new character was last seen inside the window, move the left edge just past that index. Never move it backwards.",
+    "For the busiest window, treat each timestamp in turn as the newest one in the window. Move the left edge past timestamps that are windowMs or more older than it. What's left is one candidate count.",
+    "For the limiter, keep a queue of allowed timestamps per user. On each call, pop the ones that are <= nowMs - windowMs, then compare the queue's length with the limit. Push only when you allow."
+  ]
+}

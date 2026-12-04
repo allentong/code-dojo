@@ -1,0 +1,6 @@
+[
+  "Build the output with a `StringBuilder`. `result += ...` in a loop copies the whole string every time, which is quadratic.",
+  "`sb.append(count).append(c)` writes the number's digits and then the character, no conversion needed.",
+  "In `decode`, `c - '0'` turns a digit character into its value. `Character.isDigit` also accepts non-ASCII digits, so `c >= '0' && c <= '9'` is the exact check.",
+  "Java 21 added `StringBuilder.repeat(c, count)`, which appends a character `count` times in one call."
+]

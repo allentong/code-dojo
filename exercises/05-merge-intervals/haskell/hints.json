@@ -1,0 +1,5 @@
+[
+  "Lists are immutable, so \"don't modify the input\" comes for free. `sortOn fst` from `Data.List` returns a new list sorted by start.",
+  "After sorting, a local `go` can look at the first two intervals at once: `go ((s1, e1) : (s2, e2) : rest)`.",
+  "If `s2 <= e1`, recurse on `(s1, max e1 e2) : rest`. Otherwise emit `(s1, e1)` and recurse on `(s2, e2) : rest`. A final `go intervals = intervals` covers zero or one interval."
+]

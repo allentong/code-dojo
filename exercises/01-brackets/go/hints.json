@@ -1,0 +1,1 @@
+["`for _, r := range s` gives you runes. A `[]rune` works as a stack: `append` to push, `stack[:len(stack)-1]` to pop.", "Check `len(stack) == 0` before you read `stack[len(stack)-1]`, or the empty case panics."]

@@ -1,0 +1,5 @@
+[
+  "A slice with a `head` index makes a simple queue: append to the end, read `queue[head]` and increment `head`. A small `struct{ r, c int }` type keeps the cells readable.",
+  "Index a string with `grid[r][c]` to get a byte and compare it to `'#'`. Build the result with `make([][]int, len(grid))` and a `make([]int, len(row))` for each row, filled with -1.",
+  "Go grows goroutine stacks, so a recursive flood fill won't crash here, but it is slower than an explicit stack and would overflow in most other languages. Practise the loop version."
+]

@@ -1,0 +1,5 @@
+[
+  "An array is a stack: `push`, `pop`, and `stack[stack.length - 1]` for the top. Store indexes, not prices, so you can work out distances and look the values up.",
+  "`shift()` on an array is O(n), so it can't be the deque's front pop. Keep a `head` index into the array and move it forward instead.",
+  "`new Array<number>(n).fill(0)` builds the result with every day defaulting to 0, so you only write the days that find a higher price."
+]

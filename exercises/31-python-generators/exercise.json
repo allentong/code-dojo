@@ -1,0 +1,14 @@
+{
+  "title": "Lazy log pipeline",
+  "track": "idioms",
+  "difficulty": 2,
+  "minutes": 35,
+  "skills": ["generators", "iterators", "collections.deque", "heapq.merge", "context managers"],
+  "summary": "Parse, window, batch and merge log records one at a time with generators, and time blocks with a context manager.",
+  "hints": [
+    "A function with `yield` in its body returns a generator. None of the body runs until the first `next()`, and each `next()` runs only up to the following `yield`.",
+    "Never call `list()` on an input you were handed: it may never end. Loop over it with `for` and hand each result on with `yield` as soon as you have it.",
+    "Because a generator body starts late, a `raise ValueError` at its top only fires on the first `next()`. Check the arguments in a plain function, then return an inner generator.",
+    "In a `@contextmanager` function, put the `yield` inside `try`/`finally` so the time is recorded when the block raises too."
+  ]
+}

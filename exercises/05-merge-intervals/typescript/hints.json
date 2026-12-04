@@ -1,0 +1,5 @@
+[
+  "`intervals.toSorted((a, b) => a[0] - b[0])` returns a sorted copy and leaves the input alone. Plain `sort` would reorder the caller's array.",
+  "Destructure in the loop: `for (const [start, end] of sorted)`. `merged.at(-1)` is the interval you are growing, or `undefined` while `merged` is empty.",
+  "Push a fresh tuple, `merged.push([start, end])`, never the input's own array. Extending `current[1]` on a shared tuple would change the caller's data."
+]

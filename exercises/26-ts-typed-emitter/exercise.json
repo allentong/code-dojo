@@ -1,0 +1,15 @@
+{
+  "title": "Typed event emitter",
+  "track": "idioms",
+  "difficulty": 3,
+  "minutes": 40,
+  "skills": ["generics", "keyof and indexed access", "conditional types", "closures"],
+  "summary": "An event emitter whose event names and payloads are checked at compile time.",
+  "starterMayNotCompile": ["typescript"],
+  "hints": [
+    "Make the class generic over an event map: class Emitter<Events extends Record<string, unknown>>.",
+    "Tie the handler to the event with a type parameter: on<K extends keyof Events>(event: K, handler: (payload: Events[K]) => void).",
+    "To allow emit(\"logout\") without a payload, type the rest of the arguments: ...args: Events[K] extends undefined ? [] : [payload: Events[K]].",
+    "At runtime, store handlers in a Map from event name to an array. Iterate over a copy of the array in emit, so changes made by handlers apply to the next emit."
+  ]
+}

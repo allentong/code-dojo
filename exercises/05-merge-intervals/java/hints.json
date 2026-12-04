@@ -1,0 +1,5 @@
+[
+  "Don't call `intervals.sort(...)`: it sorts the caller's list in place, and throws on an immutable one like `List.of(...)`. Sort a copy, e.g. `intervals.stream().sorted(...).toList()`.",
+  "`Comparator.comparingInt(Interval::start)` sorts by start without boxing.",
+  "Records are immutable, so you can't stretch the last interval in place. Replace it: since Java 21, `list.getLast()` and `list.removeLast()` work on any `List`."
+]

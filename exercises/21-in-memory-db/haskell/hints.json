@@ -1,0 +1,5 @@
+[
+  "A record with strict fields, holding `Map String (Map String Field)` from `Data.Map.Strict`, is enough. `Map.toAscList` already returns the fields sorted by name, and `isPrefixOf` from `Data.List` checks the prefix.",
+  "Persistence makes backups cheap: a snapshot is just the current map, and later updates never change it. Keep the backups in a `Map Int Records` keyed by time, and `Map.lookupLE` finds the latest one at or before `backupTs`.",
+  "Store the expiry as `Maybe Int` (`Nothing` never expires). On restore, `Map.map` can move every expiry by the same amount, and `Map.filter` drops the fields that were already dead at backup time."
+]

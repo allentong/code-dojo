@@ -1,0 +1,5 @@
+[
+  "A recursive closure has to be declared first: `var extend func(from, remaining int)`, then `extend = func(...) { ... }`. It can then read and update `results` and the current bundle directly.",
+  "`append(results, bundle)` stores the slice header, and later appends and truncations overwrite the same backing array. Store a copy: `append([]int{}, bundle...)` or `slices.Clone(bundle)` (careful: cloning an empty slice can give nil).",
+  "`slices.Clone` then `slices.Sort` sorts a copy without touching the caller's slice. `strings.HasPrefix(text[start:], word)` checks a word at a position, and a `[]bool` of positions that led nowhere is all the memo `SplitPhrase` needs."
+]

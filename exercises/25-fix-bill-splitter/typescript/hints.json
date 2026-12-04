@@ -1,0 +1,5 @@
+[
+  "`Math.floor(a * (b / c))` divides first, in floating point. `Math.floor((a * b) / c)` keeps `a * b` an exact integer (below 2^53), so the floor comes out right.",
+  "Read the comparator in `sort((a, b) => ...)` slowly: it returns a negative number when `a` should come first. And check what the loop that hands out cents actually indexes with.",
+  "`String(n).padStart(2, \"0\")` turns 5 into \"05\". For negative totals, `Math.floor` rounds toward minus infinity, so -33.3 becomes -34: work on `Math.abs(totalCents)` and negate at the end."
+]

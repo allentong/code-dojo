@@ -1,0 +1,1 @@
+["A plain list is a stack: `append` pushes and `pop` removes the last item.", "Check `if not stack` before popping, or `pop()` raises IndexError on an empty list. `return not stack` at the end catches openers that were never closed."]

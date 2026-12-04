@@ -1,0 +1,14 @@
+{
+  "title": "Diff and fuzzy match",
+  "track": "patterns",
+  "difficulty": 3,
+  "minutes": 40,
+  "skills": ["dynamic programming", "2D tables", "longest common subsequence"],
+  "summary": "Levenshtein distance for fuzzy search, and a line diff built from a longest common subsequence.",
+  "hints": [
+    "Both problems compare prefixes or suffixes of two sequences. Write down what the answer for (i, j) depends on: the answers one step shorter on either side, or on both.",
+    "Edit distance: the last characters either match (no cost) or you pay 1 for the cheapest of substitute, delete or insert. Row 0 and column 0 are the costs of turning a prefix into the empty string.",
+    "Each row of the edit distance table only reads the row above it, so two rows of length len(b) + 1 are enough.",
+    "Diff: fill the LCS table from the bottom right, since lcs[i][j] reads lcs[i + 1][j + 1], lcs[i + 1][j] and lcs[i][j + 1]. Then follow the walk in the README exactly; the tie rule decides which of two equally short diffs you print."
+  ]
+}

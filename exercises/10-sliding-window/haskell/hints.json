@@ -1,0 +1,5 @@
+[
+  "Fold over `zip [0 ..] s`, carrying a `Data.Map.Strict` from character to last index, the run's start and the best length. Make the accumulators strict (bang patterns); lazy ones pile up a million thunks.",
+  "For the busiest window, walk the same list twice: one copy is the right edge and another copy, a few steps behind, is the left edge. Count how many timestamps sit between them.",
+  "`Data.Sequence` is the queue: `Seq.dropWhileL` drops expired timestamps from the front, `Seq.length` is O(1) and `|>` appends. `Map.alterF` reads and replaces a user's queue in one pass: with the pair functor `(,) Bool` it can return the decision too."
+]

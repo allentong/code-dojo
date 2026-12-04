@@ -1,0 +1,5 @@
+[
+  "Keep a `HashMap<u64, Message>` of live messages and a `HashMap<String, BTreeSet<u64>>` of ids per channel. A `BTreeSet` stays sorted and removes an id in O(log n).",
+  "`ids.range(..before).rev().take(n)` walks a before page. For an after page, `ids.range((Bound::Excluded(after), Bound::Unbounded))` avoids overflow on `after + 1`; collect it, then `reverse()`. `limit.clamp(1, 100)` handles the limit.",
+  "Return `Vec<&Message>` and `Option<&Message>` instead of cloning. For read state, a `HashMap<(String, String), u64>` with `entry(..).or_insert(0)` and `max` keeps the marker from moving backwards."
+]

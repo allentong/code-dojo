@@ -1,0 +1,5 @@
+[
+  "A `dict[str, dict[str, Field]]` fits, with a small `NamedTuple` for the field's value and expiry. `self._records.setdefault(key, {})` creates a record on its first `set`, and `math.inf` works as \"never expires\" because `ts < math.inf` is always true.",
+  "`sorted(fields.items())` gives `(name, field)` pairs in name order. Filter them with `name.startswith(prefix)` inside a list comprehension and format with an f-string.",
+  "`dict(self._records)` copies only the outer dict, so a backup made that way changes when a record does. Build new inner dicts. Keep the backup times in a sorted list and `bisect.bisect_right` finds the latest one at or before `backup_ts`."
+]

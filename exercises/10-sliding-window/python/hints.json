@@ -1,0 +1,5 @@
+[
+  "`enumerate(s)` gives each character with its index. A plain `dict` from character to last index is enough; `last_seen.get(ch, -1)` handles characters you haven't seen.",
+  "`collections.deque` is the queue: `popleft()` is O(1), while `list.pop(0)` shifts every element. `defaultdict(deque)` creates a user's queue on first use.",
+  "Check `times and times[0] <= expired` in that order: indexing an empty deque raises `IndexError`."
+]

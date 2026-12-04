@@ -1,0 +1,5 @@
+[
+  "Pattern match on `Leaf` and `Node l v r`. `maxDepth` is two equations.",
+  "A local helper that returns a pair, `(height, diameter)`, keeps the diameter to one pass. Unpack the children with `where (hl, dl) = go l`.",
+  "`Maybe Int` works for \"no bound yet\" in the BST check: `maybe True (< v) lo`. For the ancestor, a helper returning `Maybe Int` plus `<|>` from `Control.Applicative` picks whichever side found something."
+]

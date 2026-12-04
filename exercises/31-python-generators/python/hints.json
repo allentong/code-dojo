@@ -1,0 +1,5 @@
+[
+  "`collections.deque(maxlen=size)` drops its oldest item when you append to a full one, which is exactly a sliding window. Yield `tuple(window)`: a snapshot, not the deque, which keeps changing.",
+  "`itertools.islice(it, n)` takes at most `n` items from an iterator and leaves the rest. Call `iter(items)` once up front, so each chunk carries on where the last one stopped.",
+  "`heapq.merge(*streams, key=key)` is lazy, keeps stream order on equal keys, and is the idiomatic answer for `merge_sorted`. Be ready to explain how it works: a heap holding one `(key, stream_index, item)` entry per stream."
+]

@@ -1,0 +1,1 @@
+["`ArrayDeque<Character>` is the standard stack (`push`, `pop`, `peek`). Skip the legacy `Stack` class.", "Arrow-style switch handles several labels at once: `case '(', '[', '{' -> stack.push(c);`"]

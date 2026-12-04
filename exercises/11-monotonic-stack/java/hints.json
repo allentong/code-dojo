@@ -1,0 +1,5 @@
+[
+  "`ArrayDeque<Integer>` is both: `push`, `pop` and `peek` for a stack, and `addLast`, `pollLast`, `pollFirst`, `peekFirst` and `peekLast` for a deque. Skip the old `Stack` class.",
+  "The deque holds boxed `Integer` indexes. Use them to look up values (`values[deque.peekLast()]`), and never compare two `Integer` objects with `==`.",
+  "`heights[top] * width` multiplies two `int`s and overflows before the result is widened to `long`. Cast first: `(long) heights[top] * width`."
+]

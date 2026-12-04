@@ -1,0 +1,5 @@
+[
+  "`std::collections::VecDeque` is the queue: `push_back` to add, `pop_front` to take. `while let Some((r, c)) = queue.pop_front()` drives the search.",
+  "Work on bytes: `grid[r].as_bytes()[c]` is O(1), while `chars().nth(c)` walks the string. For the up and left neighbours, check `r > 0` before subtracting, or use `wrapping_sub` and let the bounds check reject the result.",
+  "The main thread's stack is a few megabytes, and a debug build uses large frames. A recursive flood fill on a 600 x 600 grid overflows it, so push cells onto a `Vec` and pop them in a loop."
+]

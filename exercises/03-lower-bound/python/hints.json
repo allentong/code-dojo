@@ -1,0 +1,5 @@
+[
+  "Start with `lo, hi = 0, len(xs)` and loop `while lo < hi`. The answer can be `len(xs)`, which is not a valid index, so never read `xs[hi]`.",
+  "Use `//` for the midpoint: `(lo + hi) // 2`. Plain `/` gives a float, and a float can't index a list. Python ints never overflow, so the `lo + (hi - lo) // 2` trick is optional here.",
+  "The standard library has this exact function: `bisect.bisect_left(xs, target)`. Reach for it in real code. Here the point is to write the loop yourself."
+]

@@ -1,0 +1,5 @@
+[
+  "`s.chars().enumerate()` gives code point indexes, and a `HashMap<char, usize>` can remember where each character was last seen. `start = start.max(prev + 1)` keeps the start from moving backwards.",
+  "`VecDeque<i64>` is the queue: `front`, `pop_front`, `push_back` and `len`. Store one per user in a `HashMap<String, VecDeque<i64>>`.",
+  "`self.users.entry(user_id.to_string()).or_default()` gets or creates a user's queue in one call. `while times.front().is_some_and(|&t| t <= expired)` pops the expired ones."
+]

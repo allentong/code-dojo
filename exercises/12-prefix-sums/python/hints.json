@@ -1,0 +1,5 @@
+[
+  "`itertools.accumulate(amounts, initial=0)` gives the prefix sums with a leading 0, so `list(...)` of it in `__init__` has length `n + 1` and `net` is one subtraction.",
+  "`collections.Counter` reads a missing key as 0 without adding it, so `seen[prefix - k]` needs no check. Start it as `Counter({0: 1})` for the empty prefix.",
+  "`dict.setdefault(key, value)` stores the value only when the key is missing and returns whatever is stored, which keeps the earliest index for each prefix."
+]

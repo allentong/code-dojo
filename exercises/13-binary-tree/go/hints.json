@@ -1,0 +1,5 @@
+[
+  "A nil `*Node` is the empty tree, so `if n == nil { return 0 }` is the usual first line. The built-in `max` works on ints since Go 1.21.",
+  "A closure can update a variable of the enclosing function. Declare `best := 0` and `var height func(*Node) int` first, then assign the closure, so it can call itself.",
+  "For BST bounds, `*int` gives you \"no bound\" as nil, and `&n.Val` is the new bound when you go down a level."
+]

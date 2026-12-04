@@ -1,0 +1,5 @@
+[
+  "Words are lowercase a to z, so a node's children fit in `TrieNode[] children = new TrieNode[26]`, indexed by `word.charAt(i) - 'a'`. Keep a `boolean isWord` next to the score: 0 is a real score.",
+  "Build each word with one `StringBuilder`: `append` before you go down to a child and `setLength(length - 1)` when you come back.",
+  "`Comparator.comparingInt(Scored::score).reversed().thenComparing(Scored::word)` sorts by score descending, then alphabetically. `String.compareTo` compares by character code, which is alphabetical for a to z."
+]

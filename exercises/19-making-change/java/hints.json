@@ -1,0 +1,5 @@
+[
+  "`Arrays.fill(table, Integer.MAX_VALUE)` marks every amount as unreachable. Check for the marker before adding 1, or `MAX_VALUE + 1` wraps around to a negative number.",
+  "Return `long` from `waysToPay` and `bestSchedule`, and keep the table and running totals `long` too. An `int` accumulator overflows silently.",
+  "`bestSchedule` needs only two `long` locals. Compute the new best into a temporary before you shift the old one down."
+]

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code Dojo</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323272e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%2361afef' text-anchor='middle'%3E%7B%7D%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#/"><span class="logo">{}</span> Code Dojo</a>
+      <nav>
+        <a href="#/" data-nav="exercise">Exercises</a>
+        <a href="#/progress" data-nav="progress">Progress</a>
+        <a href="#/guide" data-nav="guide">How to practise</a>
+      </nav>
+      <div id="top-stats" class="top-stats"></div>
+    </header>
+    <div class="layout">
+      <aside id="sidebar" class="sidebar"></aside>
+      <main>
+        <div id="exercise-view" class="view exercise-view"></div>
+        <div id="progress-view" class="view page" hidden></div>
+        <div id="guide-view" class="view page" hidden></div>
+      </main>
+    </div>
+  </body>
+</html>

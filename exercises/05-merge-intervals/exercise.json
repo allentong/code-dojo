@@ -1,0 +1,13 @@
+{
+  "title": "Merge intervals",
+  "track": "core",
+  "difficulty": 2,
+  "minutes": 20,
+  "skills": ["sorting", "tuples and records", "not mutating input"],
+  "summary": "Merge overlapping or touching ranges into a sorted list.",
+  "hints": [
+    "Sort a copy of the intervals by start. After that, an interval can only overlap the one you're currently building.",
+    "Keep a current [start, end]. If the next interval starts at or before end, extend end to the larger of the two ends. Otherwise push current and start a new one.",
+    "Watch for an interval fully inside another: [1, 10] then [2, 3]. Taking the max of the ends handles it."
+  ]
+}

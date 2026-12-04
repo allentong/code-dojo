@@ -1,0 +1,5 @@
+[
+  "TypeScript has no priority queue, so write a small binary heap over an array. Give it a `less(a, b)` function: `push` appends and sifts up, `pop` moves the last item to the root and sifts down.",
+  "With a comparator, one heap class covers all three parts: a min-heap of `[stream, position]` cursors, a max-heap for the lower half of the latencies (`(a, b) => a > b`), and a max-heap for the k nearest drivers.",
+  "Distances in these tests stay below 2^53, so plain `number` arithmetic is exact. Compare ids with `<` and `>`, not with subtraction."
+]

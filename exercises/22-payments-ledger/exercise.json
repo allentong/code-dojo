@@ -1,0 +1,14 @@
+{
+  "title": "Payments ledger",
+  "track": "build",
+  "difficulty": 3,
+  "minutes": 60,
+  "skills": ["API design", "hash maps", "idempotency keys", "priority queues", "time-driven state"],
+  "summary": "Build a cents ledger level by level: transfers, top spenders, idempotent retries and scheduled payments.",
+  "hints": [
+    "Level 1: keep one record per account with its balance and its total outgoing. Check every way a transfer can fail before you change any balance, and put that in one helper that Level 3 can reuse.",
+    "Level 2: since each account already tracks its outgoing total, this is a sort: total descending, then id ascending. Take the first n and format them.",
+    "Level 3: store each key with the call's from, to and cents and the result it returned, failures included. On a repeat, compare the arguments first: equal returns the stored result, different returns none.",
+    "Level 4: keep pending payments in a priority queue ordered by (due time, creation number), and at the start of every call pop and run each one that is due. To cancel, remove the payment from a map of pending ids, and skip queue entries that are no longer in that map when they reach the front."
+  ]
+}

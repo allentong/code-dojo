@@ -1,0 +1,5 @@
+[
+  "A node can be `struct TrieNode { children: BTreeMap<u8, TrieNode>, score: Option<i32>, count: usize }` with `#[derive(Default)]`. Then `node.children.entry(b).or_default()` walks down and creates nodes as needed.",
+  "Walking down with `let mut node = &mut self.root;` and reassigning `node = node.children.entry(b).or_default();` is fine with the borrow checker. Check whether the word is new before that loop, because you can't look it up while `node` borrows the trie mutably.",
+  "`remove` is easiest as a recursive free function over `&mut TrieNode` and `&[u8]`: `word.split_first()` gives the next letter and the rest. Sort the collected pairs with `score_b.cmp(score_a).then(word_a.cmp(word_b))`."
+]

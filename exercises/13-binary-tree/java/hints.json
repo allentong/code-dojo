@@ -1,0 +1,5 @@
+[
+  "`null` is the empty tree. For level order, keep a `List<Node>` for the current level and build the next one from the children. If you use an `ArrayDeque` as a queue instead, remember it rejects `null`, so only add children that exist.",
+  "A small `record`, such as `record Span(int height, int diameter)`, lets a recursive helper return two values.",
+  "For BST bounds, widen to `long` and start from `Long.MIN_VALUE` and `Long.MAX_VALUE`. Starting from `Integer.MIN_VALUE` rejects a tree that contains it."
+]

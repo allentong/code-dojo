@@ -1,0 +1,5 @@
+[
+  "`(long) Math.floor(a * ((double) b / c))` divides in floating point first, and `100 * 0.29` comes out as 28.999... Stay in `long`: `a * b / c` and `a * b % c` are exact for non-negative values.",
+  "Java's `/` truncates toward zero and `%` keeps the sign of the dividend, so negative totals need their own handling. Split `Math.abs(totalCents)` and negate the shares at the end.",
+  "The comparator passed to `Arrays.sort` returns a negative number when `a` should come first, so read the tie-break carefully. Then check which array the loop that adds cents indexes. In `String.format`, `%02d` pads to two digits."
+]

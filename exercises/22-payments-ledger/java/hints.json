@@ -1,0 +1,5 @@
+[
+  "`HashMap<String, Account>` with a small mutable `Account` class (`long balance`, `long outgoing`) keeps Level 1 short. `putIfAbsent` returns null only when it added the account.",
+  "`PriorityQueue` with `Comparator.comparingLong(Payment::due).thenComparingLong(Payment::seq)` polls the earliest payment first. Its `remove(Object)` scans the whole queue, so cancel by removing the id from a map of pending payments and skip queue entries that are no longer in it.",
+  "`OptionalLong.of(x)` and `OptionalLong.empty()` build the cents results. For Level 3, store the `OptionalLong` itself, so a failed first call replays as empty."
+]

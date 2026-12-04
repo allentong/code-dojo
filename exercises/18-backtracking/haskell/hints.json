@@ -1,0 +1,5 @@
+[
+  "List comprehensions read like the search itself: `[x : rest | x <- choices, rest <- go (smaller problem)]`. The base case that succeeds returns `[[]]`, one empty answer; the one that fails returns `[]`.",
+  "Bundles: recurse on the sorted price list. Either use the first price again (and keep the list) or drop it for good. Ordered that way, results come out in lexicographic order.",
+  "For `splitPhrase`, a lazy `Data.Array` built with `listArray (0, n) [f i | i <- [0 .. n]]` memoizes for free: `f i` can read other entries with `!`, and each one is computed only once. `isPrefixOf` and `unwords` from the Prelude and `Data.List` do the rest."
+]

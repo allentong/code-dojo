@@ -1,0 +1,5 @@
+[
+  "`container/heap` works on any type that implements `heap.Interface`: `Len`, `Less`, `Swap`, `Push` and `Pop`. A small generic type that holds a slice and a `less` function covers all three parts.",
+  "Call `heap.Push(h, x)` and `heap.Pop(h)`, not `h.Push` and `h.Pop`. The package functions restore the heap order; your methods only append and remove the last element.",
+  "`heap.Pop` returns `any`, so read the result with a type assertion such as `heap.Pop(h).(cursor)`. The smallest item of a min-heap is always at index 0."
+]

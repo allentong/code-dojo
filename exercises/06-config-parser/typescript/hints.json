@@ -1,0 +1,6 @@
+[
+  "`text.split(\"\\n\").entries()` pairs each line with its index, so the line number is `index + 1`. `trim()` also strips the `\\r` of CRLF input.",
+  "`line.indexOf(\"=\")` is `-1` when there is no `=`. `slice(0, i)` and `slice(i + 1)` give the key and the value.",
+  "Return errors as plain values, e.g. `return { ok: false, error: { kind: \"empty-key\", line } }`. The compiler checks each object literal against the union, so a typo in `kind` is a compile error.",
+  "In `formatError`, `switch (error.kind)` narrows `error`, so `error.key` is only available in the `\"duplicate-key\"` case. With one `return` per kind the switch is exhaustive and needs no `default`."
+]

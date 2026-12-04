@@ -1,0 +1,5 @@
+[
+  "Casting to `f64` and back is where cents go missing: `(100.0 * (29.0 / 100.0)).floor()` is 28. Keep everything in `i64`: integer `/` and `%` on non-negative values are exact.",
+  "Integer `/` truncates toward zero and float `floor` rounds toward minus infinity, so negative totals behave differently from positive ones either way. Split `total_cents.abs()` and negate the shares at the end.",
+  "In `sort_by`, `remainders[b].cmp(&remainders[a])` sorts descending; the tie-break after `.then(...)` decides which index comes first. Then check which vector the loop that adds cents reads from. For cents, `{:02}` pads to two digits."
+]

@@ -1,0 +1,1 @@
+["`for (const ch of s)` walks the characters. An array works as a stack with `push` and `pop`.", "`stack.pop()` returns `undefined` on an empty array, so comparing it with the expected opener covers the empty case too."]

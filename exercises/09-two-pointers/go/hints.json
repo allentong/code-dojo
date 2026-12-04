@@ -1,0 +1,5 @@
+[
+  "Named results `(onlyInA, onlyInB []int)` start as nil slices, and `append` works on nil. The tests treat nil and empty slices as equal.",
+  "`append(onlyInA, a[i:]...)` adds the leftovers in one call. `a[len(a):]` is an empty slice, not an error.",
+  "Convert the index gap before adding it: `count += int64(hi - lo)`."
+]

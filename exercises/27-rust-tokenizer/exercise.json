@@ -1,0 +1,15 @@
+{
+  "title": "Zero-copy tokenizer",
+  "track": "idioms",
+  "difficulty": 3,
+  "minutes": 40,
+  "skills": ["lifetimes", "Iterator trait", "byte offsets vs chars", "collecting Results"],
+  "summary": "An Iterator that lexes arithmetic and borrows identifiers from the input.",
+  "hints": [
+    "Keep a byte offset into the source. Look at self.src[self.pos..] and peek its first char with .chars().next().",
+    "For identifiers and numbers, scan forward to find the end offset, then slice: &self.src[start..end]. Advance by char.len_utf8(), not by 1, so multi-byte characters keep the offsets valid.",
+    "The slice has lifetime 'a because self.src is &'a str. Write Token<'a> in the impl, not Token<'_>.",
+    "str::parse::<i64>() returns an Err when the number overflows. Map that to LexError::NumberTooLarge.",
+    "Set a flag when you return an error so the next call returns None."
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  "`itertools.groupby(s)` yields one `(char, run)` pair per run of equal neighbours. `run` is an iterator, so `len(list(run))` gives its length.",
+  "In decode, `ch.isdigit()` spots a digit and `int(ch)` gives its value. `ch * count` repeats a character. Reset the count after each letter.",
+  "Collect the pieces in a list and finish with `\"\".join(parts)`. `out = out + a + b` copies the whole string on every step, and the long test is sized to catch that."
+]

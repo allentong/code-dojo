@@ -1,0 +1,5 @@
+[
+  "Convert with `[]rune(s)` if you want to index characters; indexing a `string` gives bytes. Two `[]int` rows and `prev, cur = cur, prev` reuse the same memory for every row.",
+  "A 2D table in Go is a slice of slices: make the outer slice, then `make([]int, m+1)` for each row. The built-in `min` and `max` take any number of arguments (Go 1.21+).",
+  "Return an empty slice, not a panic, when both files are empty. `append(out, \"- \"+line)` builds the result."
+]

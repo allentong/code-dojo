@@ -1,0 +1,5 @@
+[
+  "Keep a `map[int]Message` of live messages and a `map[string][]int` of ids per channel. Ids only grow, so `append` keeps each slice sorted. A removed id can stay in the slice if History skips ids that are no longer in the map.",
+  "`sort.SearchInts(ids, x)` returns the first index with `ids[i] >= x`. A before page starts one below `sort.SearchInts(ids, before)` and walks down; an after page starts at `sort.SearchInts(ids, after+1)` and walks up, and `slices.Reverse` flips it at the end.",
+  "Messages are values, so `Edit` has to write the changed copy back into the map. A struct such as `struct{ user, channel string }` works as a map key for read state, and the built-ins `min` and `max` handle clamping."
+]

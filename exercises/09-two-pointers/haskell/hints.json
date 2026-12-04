@@ -1,0 +1,5 @@
+[
+  "Pattern match on both lists at once, `go (x : xs) (y : ys)`, and add a catch-all clause for when either list runs out.",
+  "Consing onto an accumulator builds the result backwards. `reverse` it once at the end; `++` on every step would be quadratic.",
+  "For pairs you need both ends of the list. Walk `amounts` and `reverse amounts` side by side and keep the two indexes yourself, or build a `Data.Array` with `listArray`. Keep the count strict (a bang pattern) so it doesn't pile up thunks."
+]

@@ -1,0 +1,5 @@
+[
+  "`events.extend(...)` and `events.append(...)` grow the list in place. `events = events + more` copies the whole list every sample, which is quadratic on the big test.",
+  "`\";\".join(sample.stack)` makes a good dictionary key, and `collections.Counter` counts them. `sorted()` on strings compares code points, which is the character-code order the prompt asks for.",
+  "For level 3, `sorted(totals.items(), key=lambda item: (-item[1], item[0]))` sorts by total descending, then by name. Pair each sample with the next one using `zip(samples, samples[1:])`."
+]

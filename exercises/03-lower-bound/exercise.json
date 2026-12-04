@@ -1,0 +1,13 @@
+{
+  "title": "Binary search: lower bound",
+  "track": "core",
+  "difficulty": 2,
+  "minutes": 20,
+  "skills": ["binary search", "loop invariants", "off-by-one"],
+  "summary": "Find the first index whose value is >= target in a sorted array.",
+  "hints": [
+    "Keep a half-open window [lo, hi) that is known to contain the answer. Start with lo = 0 and hi = length. Note that the answer can be the length itself.",
+    "Look at mid = lo + (hi - lo) / 2. If xs[mid] < target, the answer is to the right of mid, so lo = mid + 1. Otherwise mid itself might be the answer, so hi = mid.",
+    "Stop when lo == hi. That index is the answer. Check your loop on an empty array and on a one-element array before running the tests."
+  ]
+}

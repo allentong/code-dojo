@@ -1,0 +1,5 @@
+[
+  "`scanl (+) 0 amounts` is the list of prefix sums, starting with the empty prefix. Lists are O(n) to index, so put it in an array: `listArray (0, n) prefixes :: UArray Int Int` from `Data.Array.Unboxed`, then index with `!`.",
+  "`Data.IntMap.Strict` counts prefix values: `IntMap.findWithDefault 0 key m` reads, `IntMap.insertWith (+) key 1 m` increments, and `IntMap.singleton 0 1` seeds the empty prefix.",
+  "Write each walk as a local `go` that takes the remaining days, the running prefix, the map and the answer, with bang patterns on them so 200,000 steps don't build up thunks."
+]

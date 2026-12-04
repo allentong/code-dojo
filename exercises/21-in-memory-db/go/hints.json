@@ -1,0 +1,5 @@
+[
+  "Use `map[string]map[string]entry` with a small `entry struct { value string; expiresAt int64 }`. Reading `db.records[key][field]` is safe even when the inner map is nil, and `math.MaxInt64` works as \"never expires\".",
+  "Go maps iterate in random order. Collect the matching names into a slice, `slices.Sort` it, then format each line with `fmt.Sprintf(\"%s(%s)\", name, value)`.",
+  "Assigning a map copies only the reference. A backup needs a new outer map and a new inner map per record. Keep backups in a slice in time order and use `sort.Search` to find the latest one at or before `backupTs`."
+]

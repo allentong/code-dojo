@@ -1,0 +1,5 @@
+[
+  "`containers` has no heap type, but `Data.Set` and `Data.Map.Strict` work as priority queues: `Set.lookupMax`, `Set.deleteFindMax`, `Set.deleteFindMin` and `Map.minViewWithKey` are all O(log n).",
+  "A `Set` drops duplicates. Pair each value with something unique so equal values can coexist: `(timestamp, stream index)` for stream heads, `(latency, arrival number)` for the tracker.",
+  "`Set.size` is O(1), which keeps the rebalancing between the two halves cheap. Give the tracker record strict fields (`!`) so 200,000 records don't pile up as thunks."
+]

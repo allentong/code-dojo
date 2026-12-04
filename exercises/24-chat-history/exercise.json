@@ -1,0 +1,14 @@
+{
+  "title": "Chat history API",
+  "track": "build",
+  "difficulty": 3,
+  "minutes": 50,
+  "skills": ["API design", "cursor pagination", "binary search", "per-user state"],
+  "summary": "Build a chat message store with edits, cursor pagination, unread counts and mentions, one level at a time.",
+  "hints": [
+    "Keep two views of the data: every live message by id (for get, edit and remove), and for each channel the ids in the order they were posted.",
+    "Ids only grow, so appending to a channel's id list keeps it sorted. A cursor is then a binary search: the first position with id >= before, or the first with id > after.",
+    "From that position, walk toward older ids (before, or no cursor) or newer ids (after) and collect live messages until the page is full. An after page is collected oldest first, so reverse it at the end.",
+    "Read state is one number per user and channel: the highest id marked read. Unread messages are the channel's ids above it, minus removed messages and the user's own. For mentions, look at the character after every @user in the text, not just the first."
+  ]
+}
